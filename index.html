@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pi Room — Bimbel Matematika Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDFBF7',
+            cream: '#F5EFE2',
+            forest: '#223A2B',
+            pine: '#2D5A43',
+            sage: '#E3EDE7',
+            gold: '#C9A227',
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #F7F4EC; color: #223A2B; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .font-serif { font-family: 'Lora', Georgia, serif; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-lg bg-forest px-4 py-3 text-sm text-ivory shadow-lg">
+    <i data-lucide="info" class="w-4 h-4 text-gold"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- LANDING PAGE -->
+  <div id="view-landing">
+    <header class="sticky top-0 z-30 border-b border-forest/10 bg-ivory/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <a href="#" class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-forest text-ivory font-serif text-lg font-bold">π</div>
+          <span class="font-serif text-xl font-bold text-forest">Pi Room</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-forest/80">
+          <a href="#program" class="hover:text-forest">Program</a>
+          <a href="#benefit" class="hover:text-forest">Keunggulan</a>
+          <a href="#daftar" class="hover:text-forest">Cara Daftar</a>
+          <a href="#kontak" class="hover:text-forest">Kontak</a>
+        </nav>
+        <div id="landing-auth-actions" class="flex items-center gap-2">
+          <button onclick="openLoginModal('siswa')" class="rounded-lg border border-forest/30 px-4 py-2 text-sm font-semibold text-forest hover:bg-sage transition">Login Siswa</button>
+          <button onclick="openLoginModal('pengajar')" class="rounded-lg bg-forest px-4 py-2 text-sm font-semibold text-ivory hover:bg-pine transition">Login Pengajar</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <div class="grid gap-12 md:grid-cols-2 items-center">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-sage px-3 py-1 text-xs font-semibold text-forest mb-5">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i> Kelas Matematika Online Kelompok Kecil
+          </span>
+          <h1 class="text-4xl md:text-5xl font-bold leading-tight text-forest mb-5">
+            Matematika Jadi Ringan Kalau Dipelajari dengan Tenang
+          </h1>
+          <p class="text-base md:text-lg text-forest/75 leading-relaxed mb-8">
+            Kelas online dalam kelompok kecil untuk siswa SD, SMP, SMA, dan pejuang UTBK. Materinya jelas, perkembangannya terpantau.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Pi%20Room,%20saya%20ingin%20tanya%20program%20bimbel" target="_blank"
+               class="inline-flex items-center gap-2 rounded-lg border border-forest bg-ivory px-5 py-3 text-sm font-semibold text-forest hover:bg-sage transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> Tanya Lewat WhatsApp
+            </a>
+            <a href="#program" class="inline-flex items-center gap-2 rounded-lg bg-forest px-5 py-3 text-sm font-semibold text-ivory hover:bg-pine transition">
+              Lihat Program <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-forest/10 bg-white p-3 shadow-sm">
+          <div class="rounded-xl bg-forest p-8 text-ivory">
+            <div class="flex items-center justify-between text-xs uppercase tracking-wider text-ivory/60 mb-6">
+              <span>Contoh Pembahasan</span>
+              <span>Aljabar Dasar</span>
+            </div>
+            <div class="space-y-2 font-mono text-xl md:text-2xl text-ivory/90">
+              <p>2x = 14 − 6</p>
+              <p>2x = 8</p>
+            </div>
+            <div class="my-6 border-t border-ivory/20"></div>
+            <p class="font-mono text-3xl font-bold text-gold">x = 4</p>
+            <p class="mt-3 text-sm text-ivory/75 italic">Pelan-pelan, satu langkah dalam satu waktu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="program" class="bg-cream py-16 border-y border-forest/10">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mb-10 max-w-2xl">
+          <h2 class="text-3xl font-bold text-forest mb-2">Program Belajar</h2>
+          <p class="text-forest/75">Semua kelas berjalan online dalam kelompok kecil, dengan materi dan jadwal yang tercatat rapi di portal.</p>
+        </div>
+        <div id="landing-packages" class="grid gap-6 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <section id="benefit" class="mx-auto max-w-6xl px-4 py-16">
+      <div class="mb-10">
+        <h2 class="text-3xl font-bold text-forest mb-2">Belajar Jadi Lebih Mudah Dipantau</h2>
+        <p class="text-forest/75">Keunggulan mengikuti les online matematika di Pi Room.</p>
+      </div>
+      <div class="grid gap-8 md:grid-cols-2">
+        <div class="flex gap-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sage text-forest"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+          <div><h3 class="text-lg font-bold text-forest mb-1">Materi Tersusun per Jenjang</h3><p class="text-sm text-forest/75">Siswa membuka materi sesuai jenjang dan tingkatannya kapan saja dibutuhkan.</p></div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sage text-forest"><i data-lucide="file-check-2" class="w-5 h-5"></i></div>
+          <div><h3 class="text-lg font-bold text-forest mb-1">Tryout CBT & Pembahasan</h3><p class="text-sm text-forest/75">Soal dari Google Docs dikerjakan di CBT dan hasilnya langsung keluar beserta pembahasannya.</p></div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sage text-forest"><i data-lucide="clipboard-check" class="w-5 h-5"></i></div>
+          <div><h3 class="text-lg font-bold text-forest mb-1">Presensi Jelas</h3><p class="text-sm text-forest/75">Orang tua bisa melihat rekap presensi anak tanpa perlu bertanya satu per satu.</p></div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sage text-forest"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
+          <div><h3 class="text-lg font-bold text-forest mb-1">Catatan Perkembangan</h3><p class="text-sm text-forest/75">Pengajar menuliskan perkembangan belajar anak secara berkala.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="daftar" class="bg-cream py-16 border-y border-forest/10">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="text-3xl font-bold text-forest mb-8">Cara Bergabung</h2>
+        <div class="grid gap-6 md:grid-cols-4">
+          <div><div class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-forest text-sm font-bold text-ivory">1</div><h3 class="font-bold text-forest mb-1">Hubungi Kami</h3><p class="text-sm text-forest/75">Ceritakan jenjang dan kebutuhan belajar anak lewat WhatsApp.</p></div>
+          <div><div class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-forest text-sm font-bold text-ivory">2</div><h3 class="font-bold text-forest mb-1">Pilih Rombel</h3><p class="text-sm text-forest/75">Kami carikan rombel dengan jadwal yang paling cocok.</p></div>
+          <div><div class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-forest text-sm font-bold text-ivory">3</div><h3 class="font-bold text-forest mb-1">Bayar untuk Satu Bulan</h3><p class="text-sm text-forest/75">Biaya dihitung otomatis sesuai tanggal daftar dan sisa pertemuan.</p></div>
+          <div><div class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-forest text-sm font-bold text-ivory">4</div><h3 class="font-bold text-forest mb-1">Mulai Belajar</h3><p class="text-sm text-forest/75">Nama dan kode masuk dikirim, lalu siswa siap ikut kelas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="kontak" class="bg-forest text-ivory py-10">
+      <div class="mx-auto flex max-w-6xl flex-col md:flex-row items-center justify-between gap-4 px-4">
+        <div class="flex items-center gap-3">
+          <button id="secret-logo-btn" title="Pi Room" class="flex h-9 w-9 items-center justify-center rounded-lg bg-ivory/15 font-serif text-lg font-bold hover:bg-ivory/25 transition">π</button>
+          <div>
+            <p class="font-serif font-bold">Pi Room</p>
+            <p class="text-xs text-ivory/70">Bimbingan Belajar Matematika Online</p>
+          </div>
+        </div>
+        <p class="text-xs text-ivory/70">© 2026 Pi Room. Seluruh hak cipta dilindungi.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div id="login-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/50 p-4">
+    <div class="w-full max-w-md rounded-2xl border border-forest/15 bg-ivory p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-forest text-ivory"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          <div>
+            <h3 id="login-title" class="text-lg font-bold text-forest">Login Siswa</h3>
+            <p id="login-subtitle" class="text-xs text-forest/65">Masukkan nama dan PIN dari admin</p>
+          </div>
+        </div>
+        <button onclick="closeLoginModal()" class="rounded-lg p-1.5 text-forest/60 hover:bg-sage"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <input type="hidden" id="login-role" value="siswa" />
+        <div id="login-name-group">
+          <label class="mb-1 block text-xs font-semibold text-forest">Nama</label>
+          <input id="login-name" type="text" placeholder="Masukkan nama" class="w-full rounded-lg border border-forest/20 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-forest" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-forest">PIN Login</label>
+          <input id="login-pin" type="password" required placeholder="Masukkan PIN" class="w-full rounded-lg border border-forest/20 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-forest" />
+        </div>
+        <p id="login-error" class="hidden text-xs font-medium text-red-600"></p>
+        <button type="submit" class="w-full rounded-lg bg-forest py-2.5 text-sm font-semibold text-ivory hover:bg-pine transition">Masuk Portal</button>
+      </form>
+      <div id="login-demo-hint" class="hidden mt-4 rounded-lg bg-sage/60 p-3 text-xs text-forest/80"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SHELL -->
+  <div id="view-dashboard" class="hidden min-h-screen flex bg-[#F7F4EC]">
+    <aside class="w-60 shrink-0 bg-forest text-ivory flex flex-col">
+      <div class="flex items-center gap-3 px-5 py-4 border-b border-ivory/10">
+        <div class="flex h-9 w-9 items-center justify-center rounded-full bg-ivory/15 font-serif text-lg font-bold">π</div>
+        <span id="sidebar-brand-title" class="font-serif text-lg font-bold">Pi Room</span>
+      </div>
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto py-3 space-y-4 text-sm"></nav>
+      <div class="border-t border-ivory/10 px-4 py-3 text-xs text-ivory/70">
+        <p id="sidebar-user" class="font-semibold text-ivory"></p>
+        <p id="sidebar-role" class="capitalize"></p>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="flex items-center justify-between border-b border-forest/10 bg-[#FAF7F0] px-6 py-3.5">
+        <div class="flex items-center gap-3">
+          <button onclick="goBack()" title="Kembali" class="inline-flex items-center gap-1.5 rounded-md border border-forest/30 bg-white px-3 py-1.5 text-sm font-medium text-forest hover:bg-sage transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back</span>
+          </button>
+          <h2 id="page-title" class="font-serif text-2xl font-bold text-forest">Dashboard</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="header-user" class="text-sm font-medium text-forest/80">Admin</span>
+          <button onclick="logout()" class="rounded-md border border-forest/30 bg-white px-4 py-1.5 text-sm font-medium text-forest hover:bg-sage transition">Keluar</button>
+        </div>
+      </header>
+      <main id="dashboard-content" class="flex-1 p-5 md:p-6 overflow-y-auto"></main>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pi_room_data_v11';
+    const ADMIN_PIN_DEFAULT = '262026';
+
+    const DAYS_LIST = [
+      { idx: 1, name: 'Senin', short: 'Sen' },
+      { idx: 2, name: 'Selasa', short: 'Sel' },
+      { idx: 3, name: 'Rabu', short: 'Rab' },
+      { idx: 4, name: 'Kamis', short: 'Kam' },
+      { idx: 5, name: 'Jumat', short: 'Jum' },
+      { idx: 6, name: 'Sabtu', short: 'Sab' },
+      { idx: 0, name: 'Minggu', short: 'Min' }
+    ];
+
+    const BULAN_ID = [
+      'Januari','Februari','Maret','April','Mei','Juni',
+      'Juli','Agustus','September','Oktober','November','Desember'
+    ];
+
+    const defaultData = {
+      settings: { adminPin: ADMIN_PIN_DEFAULT, namaBimbel: 'Pi Room' },
+      packages: [
+        { id: 'explorer', nama: 'Explorer', jenjang: 'SD', sesi: 8, harga: 240000, benefit: 'Gratis 1x Tryout TKA SD', deskripsi: 'Menjelajahi dasar berhitung, pecahan, dan bangun datar dengan cara yang menyenangkan, termasuk latihan TKA SD.' },
+        { id: 'navigator', nama: 'Navigator', jenjang: 'SMP', sesi: 8, harga: 280000, benefit: 'Gratis 1x Tryout TKA SMP', deskripsi: 'Menemani siswa menavigasi materi sekolah dan persiapan TKA SMP, dari aljabar sampai peluang.' },
+        { id: 'challenger', nama: 'Challenger', jenjang: 'SMA', sesi: 8, harga: 320000, benefit: 'Gratis 1x Tryout TKA SMA', deskripsi: 'Menaklukkan materi inti SMA dan soal-soal menantang TKA SMA dengan pembahasan yang runtut.' },
+        { id: 'summit', nama: 'Summit', jenjang: 'UTBK-PK PM', sesi: 8, harga: 340000, benefit: 'Gratis 1x Tryout UTBK-PK PM', deskripsi: 'Mendaki menuju puncak lewat subtes UTBK-PK dan PM dengan tryout per subtes.' }
+      ],
+      siswa: [
+        {
+          id: 'S001', nama: 'Budi', kelas: '5 SD', namaOrtu: 'Ibu Sari', hpOrtu: '081234567890',
+          pin: '1234', paketId: 'explorer', rombel: 'Explorer A',
+          tglDaftar: '2026-12-02', tagihan: 240000, statusBayar: 'Lunas (Desember 2026)'
+        }
+      ],
+      pengajar: [
+        { id: 'P001', nama: 'Dinda', pin: '1111', paketId: 'explorer', hp: '089669292739' }
+      ],
+      rombel: [
+        { id: 'R001', nama: 'Explorer A', paketId: 'explorer', pengajar: 'Dinda', days: [1, 4], startTime: '16:00', endTime: '17:30', totalSesi: 8 }
+      ],
+      materi: [
+        { id: 'M1', paketId: 'explorer', judul: 'Operasi Pecahan & TKA SD', link: 'https://drive.google.com', tanggal: '2026-12-21' }
+      ],
+      presensiSiswa: [
+        { id: 'PS1', siswa: 'Budi', rombel: 'Explorer A', tanggal: '2026-12-21', bukti: 'ss-budi-21des.png', status: 'Hadir' }
+      ],
+      presensiPengajar: [
+        { id: 'PG1', pengajar: 'Dinda', rombel: 'Explorer A', tanggal: '2026-12-21', bukti: 'foto-kelas-21des.jpg', status: 'Hadir', catatan: 'Materi pecahan selesai' }
+      ],
+      perkembangan: [
+        { id: 'K1', siswa: 'Budi', tanggal: '2026-12-21', pengajar: 'Dinda', catatan: 'Pemahaman pecahan sudah baik.' }
+      ],
+      tryouts: [
+        {
+          id: 'TO01',
+          judul: 'Tryout TKA SD - Pecahan & Tabel',
+          paketId: 'explorer',
+          durasiMenit: 30,
+          gdocsSoalUrl: 'https://docs.google.com/document/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit',
+          gdocsPembahasanUrl: 'https://docs.google.com/document/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit',
+          kunciRaw: '1:pilgan:A|2x = 8 maka x = 4.\n2:pilgan:C|3/4 + 1/4 = 1.\n3:tertulis:12|Luas persegi panjang 3 x 4 = 12.'
+        }
+      ],
+      tryoutResults: [],
+      pembayaran: [
+        { id: 'PAY1', siswaId: 'S001', siswa: 'Budi', paket: 'Explorer', bulan: '2026-12', jumlah: 240000, status: 'Lunas (Desember 2026)', tanggal: '2026-12-02' }
+      ]
+    };
+
+    let db = null;
+    try { db = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { db = null; }
+    if (!db || !db.rombel || !db.packages) db = defaultData;
+    if (!db.settings || !db.settings.adminPin) db.settings = { adminPin: ADMIN_PIN_DEFAULT, namaBimbel: 'Pi Room' };
+    if (!Array.isArray(db.pembayaran)) db.pembayaran = [];
+    if (!Array.isArray(db.presensiPengajar)) db.presensiPengajar = [];
+    if (!Array.isArray(db.presensiSiswa)) db.presensiSiswa = [];
+    if (!Array.isArray(db.tryouts)) db.tryouts = defaultData.tryouts;
+    if (!Array.isArray(db.tryoutResults)) db.tryoutResults = [];
+    db.siswa = (db.siswa || []).map(s => ({ kelas: '-', namaOrtu: '-', hpOrtu: '', ...s }));
+    db.presensiSiswa = db.presensiSiswa.map(p => ({ rombel: 'Explorer A', status: 'Hadir', ...p }));
+    db.presensiPengajar = db.presensiPengajar.map(p => ({ bukti: '-', status: 'Hadir', catatan: '-', ...p }));
+
+    let currentUser = null;
+    let currentPage = 'dashboard';
+    let navHistory = [];
+    let calDate = new Date(2026, 11, 1);
+    let selectedCalDate = '2026-12-24';
+    let totalChartInstance = null;
+    let studentChartInstance = null;
+    let cbtTimerInterval = null;
+    let pendingTryoutId = null;
+    let isAdminUrlMode = false;
+
+    function saveDB() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+      renderLandingPackages();
+    }
+    function refreshIcons() {
+      try { if (window.lucide && lucide.createIcons) lucide.createIcons(); } catch (e) {}
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden'); el.classList.add('flex');
+      setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 3200);
+    }
+    function rupiah(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+    function getPkg(id) { return db.packages.find(p => p.id === id) || db.packages[0]; }
+    function dayName(idx) {
+      const f = DAYS_LIST.find(d => d.idx === Number(idx));
+      return f ? f.name : '';
+    }
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function toDateStr(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+
+    function buildTryoutLink(tryoutId) {
+      const base = window.location.origin + window.location.pathname;
+      return `${base}?tryout=${encodeURIComponent(tryoutId)}`;
+    }
+
+    function formatWaPhone(hp) {
+      const digits = String(hp || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('62')) return digits;
+      if (digits.startsWith('0')) return '62' + digits.slice(1);
+      return '62' + digits;
+    }
+
+    function nextMonthLabel(ymStr) {
+      const [y, m] = String(ymStr || '2026-12').split('-').map(Number);
+      const next = new Date(y || 2026, (m || 12), 1);
+      return `${BULAN_ID[next.getMonth()]} ${next.getFullYear()}`;
+    }
+
+    function buildReminderMessage(siswa, ymStr) {
+      const pkg = getPkg(siswa.paketId);
+      const nextLabel = nextMonthLabel(ymStr);
+      const total = Number(pkg.harga || siswa.tagihan || 0);
+      const sapaan = siswa.namaOrtu && siswa.namaOrtu !== '-' ? `Bapak/Ibu ${siswa.namaOrtu}` : 'Bapak/Ibu';
+      return (
+        `Assalamu'alaikum / Selamat siang ${sapaan}, kami dari *${db.settings.namaBimbel || 'Pi Room'}*.\n\n` +
+        `Memasuki bulan *${nextLabel}* (periode 5 s.d. 4), kami ingin menanyakan terlebih dahulu apakah *${siswa.nama}* (${siswa.kelas || '-'}) *mau lanjut* mengikuti kelas *${pkg.nama}* (${pkg.sesi} pertemuan)?\n\n` +
+        `Total biaya les untuk bulan *${nextLabel}* sebesar *${rupiah(total)}*.\n` +
+        `Mohon kabarnya ya Bapak/Ibu agar slot rombel dan jadwalnya bisa kami siapkan. Terima kasih.`
+      );
+    }
+
+    // ================= LOGIKA JADWAL ROMBEL OTOMATIS =================
+    function getPeriodSessionsForRombel(rombel, startYear, startMonth) {
+      const start = new Date(startYear, startMonth, 5);
+      const end = new Date(startYear, startMonth + 1, 4);
+      const maxSesi = Math.min(8, Number(rombel.totalSesi || 8));
+      const daysSet = new Set((rombel.days || []).map(Number));
+      const results = [];
+      const cur = new Date(start);
+
+      while (cur <= end && results.length < maxSesi) {
+        if (daysSet.has(cur.getDay())) {
+          results.push({
+            date: toDateStr(cur),
+            rombelId: rombel.id,
+            rombelNama: rombel.nama,
+            paketNama: getPkg(rombel.paketId).nama,
+            pengajar: rombel.pengajar,
+            startTime: rombel.startTime,
+            endTime: rombel.endTime,
+            pertemuanKe: results.length + 1
+          });
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      return results;
+    }
+
+    function getAllSessionsMap(viewYear, viewMonth) {
+      const map = {};
+      const periods = [[viewYear, viewMonth - 1], [viewYear, viewMonth]];
+      db.rombel.forEach(r => {
+        periods.forEach(([py, pm]) => {
+          const d = new Date(py, pm, 1);
+          const list = getPeriodSessionsForRombel(r, d.getFullYear(), d.getMonth());
+          list.forEach(item => {
+            if (!map[item.date]) map[item.date] = [];
+            map[item.date].push(item);
+          });
+        });
+      });
+      return map;
+    }
+
+    function timeToMin(t) {
+      if (!t) return 0;
+      const [h, m] = t.split(':').map(Number);
+      return (h * 60) + (m || 0);
+    }
+
+    function isScheduleConflict(selectedDays, startTime, endTime) {
+      const sNew = timeToMin(startTime);
+      const eNew = timeToMin(endTime);
+      for (const r of db.rombel) {
+        const hasSameDay = selectedDays.some(d => (r.days || []).includes(d));
+        if (!hasSameDay) continue;
+        const sOld = timeToMin(r.startTime);
+        const eOld = timeToMin(r.endTime);
+        if (sNew < eOld && eNew > sOld) return r;
+      }
+      return null;
+    }
+
+    function renderLandingHeaderActions() {
+      const wrap = document.getElementById('landing-auth-actions');
+      if (!wrap) return;
+      if (isAdminUrlMode) {
+        wrap.innerHTML = `<button onclick="openLoginModal('admin')" class="rounded-lg bg-forest px-4 py-2 text-sm font-semibold text-ivory hover:bg-pine transition">Login Admin</button>`;
+      } else {
+        wrap.innerHTML = `
+          <button onclick="openLoginModal('siswa')" class="rounded-lg border border-forest/30 px-4 py-2 text-sm font-semibold text-forest hover:bg-sage transition">Login Siswa</button>
+          <button onclick="openLoginModal('pengajar')" class="rounded-lg bg-forest px-4 py-2 text-sm font-semibold text-ivory hover:bg-pine transition">Login Pengajar</button>
+        `;
+      }
+      refreshIcons();
+    }
+
+    // ---- LANDING PACKAGES ----
+    function renderLandingPackages() {
+      const wrap = document.getElementById('landing-packages');
+      if (!wrap) return;
+      wrap.innerHTML = db.packages.map((p, idx) => `
+        <div class="border-l-4 ${idx === 3 ? 'border-gold' : 'border-pine'} bg-ivory p-6 rounded-r-xl shadow-sm">
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <div class="flex items-center gap-2.5">
+              <h3 class="text-xl font-bold text-forest">${p.nama}</h3>
+              <span class="rounded-full bg-sage px-2.5 py-0.5 text-xs font-semibold text-forest">${p.jenjang}</span>
+            </div>
+            <span class="text-sm font-bold text-pine">${rupiah(p.harga)}/bln</span>
+          </div>
+          <p class="text-sm text-forest/75 mb-3">${p.deskripsi}</p>
+          <p class="text-xs font-semibold text-forest flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-pine"></i> ${p.sesi} pertemuan · ${p.benefit}
+          </p>
+        </div>
+      `).join('');
+      refreshIcons();
+    }
+
+    function hitungTagihan(paketId, tglStr) {
+      const pkg = getPkg(paketId);
+      const base = Number(pkg.harga || 240000);
+      const sesiTotal = Math.max(1, Number(pkg.sesi || 8));
+      const perSesi = base / sesiTotal;
+      const d = new Date(tglStr);
+      const day = d.getDate();
+      const curBulan = `${BULAN_ID[d.getMonth()]} ${d.getFullYear()}`;
+      const nextDate = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+      const nextBulan = `${BULAN_ID[nextDate.getMonth()]} ${nextDate.getFullYear()}`;
+
+      if (day >= 1 && day <= 4) return { nominal: base, keterangan: `Otomatis Lunas ${curBulan} (${sesiTotal} pertemuan)` };
+      if (day >= 5 && day <= 24) {
+        const sisa = Math.max(1, Math.ceil(((30 - day) / 30) * sesiTotal));
+        return { nominal: Math.round(sisa * perSesi), keterangan: `Prorata ${sisa} pertemuan tersisa (${curBulan})` };
+      }
+      return { nominal: base, keterangan: `Otomatis Lunas ${nextBulan} (tidak ikut kelas ${curBulan})` };
+    }
+
+    // ---- LOGIN ----
+    function openLoginModal(role) {
+      document.getElementById('login-role').value = role;
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('login-name').value = '';
+      document.getElementById('login-pin').value = '';
+      const nameGroup = document.getElementById('login-name-group');
+      const title = document.getElementById('login-title');
+      const subtitle = document.getElementById('login-subtitle');
+      const hint = document.getElementById('login-demo-hint');
+
+      hint.classList.add('hidden');
+      hint.innerHTML = '';
+
+      if (role === 'admin') {
+        title.textContent = 'Login Admin';
+        subtitle.textContent = 'Masukkan PIN admin untuk masuk portal';
+        nameGroup.classList.add('hidden');
+        document.getElementById('login-name').required = false;
+      } else if (role === 'pengajar') {
+        title.textContent = 'Login Pengajar';
+        subtitle.textContent = 'Masukkan nama dan PIN dari admin';
+        nameGroup.classList.remove('hidden');
+        document.getElementById('login-name').required = true;
+      } else {
+        title.textContent = 'Login Siswa';
+        subtitle.textContent = 'Masukkan nama dan PIN dari admin';
+        nameGroup.classList.remove('hidden');
+        document.getElementById('login-name').required = true;
+      }
+      document.getElementById('login-modal').classList.remove('hidden');
+      document.getElementById('login-modal').classList.add('flex');
+      refreshIcons();
+    }
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+      document.getElementById('login-modal').classList.remove('flex');
+    }
+    function handleLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById('login-role').value;
+      const name = document.getElementById('login-name').value.trim().toLowerCase();
+      const pin = document.getElementById('login-pin').value.trim();
+      const err = document.getElementById('login-error');
+      const adminPin = (db.settings && db.settings.adminPin) ? db.settings.adminPin : ADMIN_PIN_DEFAULT;
+
+      if (role === 'admin') {
+        if (pin === adminPin) { currentUser = { role: 'admin', data: { nama: 'Admin' } }; closeLoginModal(); enterDashboard('dashboard'); return; }
+        err.textContent = 'PIN Admin salah.'; err.classList.remove('hidden'); return;
+      }
+      if (role === 'pengajar') {
+        const f = db.pengajar.find(p => p.nama.toLowerCase() === name && p.pin === pin);
+        if (f) { currentUser = { role: 'pengajar', data: f }; closeLoginModal(); enterDashboard('presensi'); return; }
+        err.textContent = 'Nama atau PIN pengajar salah.'; err.classList.remove('hidden'); return;
+      }
+      const f = db.siswa.find(s => s.nama.toLowerCase() === name && s.pin === pin);
+      if (f) {
+        currentUser = { role: 'siswa', data: f };
+        closeLoginModal();
+        if (pendingTryoutId) {
+          const toId = pendingTryoutId;
+          pendingTryoutId = null;
+          window._activeCbtId = toId;
+          enterDashboard('tryout');
+        } else {
+          enterDashboard('tryout');
+        }
+        return;
+      }
+      err.textContent = 'Nama atau PIN siswa salah.'; err.classList.remove('hidden');
+    }
+    function logout() {
+      if (cbtTimerInterval) { clearInterval(cbtTimerInterval); cbtTimerInterval = null; }
+      currentUser = null;
+      navHistory = [];
+      document.getElementById('view-dashboard').classList.add('hidden');
+      document.getElementById('view-landing').classList.remove('hidden');
+      renderLandingHeaderActions();
+      refreshIcons();
+    }
+
+    // ---- DASHBOARD SHELL ----
+    function enterDashboard(page) {
+      navHistory = [];
+      document.getElementById('view-landing').classList.add('hidden');
+      document.getElementById('view-dashboard').classList.remove('hidden');
+      document.getElementById('sidebar-brand-title').textContent = db.settings.namaBimbel || 'Pi Room';
+      document.getElementById('sidebar-user').textContent = currentUser.data.nama;
+      document.getElementById('sidebar-role').textContent = currentUser.role;
+      document.getElementById('header-user').textContent = currentUser.data.nama;
+      navigate(page, false);
+    }
+
+    function goBack() {
+      if (cbtTimerInterval) { clearInterval(cbtTimerInterval); cbtTimerInterval = null; }
+      if (navHistory.length > 0) {
+        const prev = navHistory.pop();
+        navigate(prev, false);
+      } else {
+        logout();
+      }
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      let groups = [];
+      if (currentUser.role === 'admin') {
+        groups = [
+          { label: 'UTAMA', items: [{ id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard' }] },
+          { label: 'DATA', items: [
+            { id: 'siswa', label: 'Siswa', icon: 'graduation-cap' },
+            { id: 'pengajar', label: 'Pengajar', icon: 'users' },
+            { id: 'rombel', label: 'Rombel', icon: 'layers' },
+            { id: 'paket', label: 'Paket Program', icon: 'package' },
+          ]},
+          { label: 'AKADEMIK', items: [
+            { id: 'jadwal', label: 'Jadwal', icon: 'calendar-days' },
+            { id: 'presensi', label: 'Presensi', icon: 'clipboard-check' },
+            { id: 'materi', label: 'Materi', icon: 'book-open' },
+            { id: 'tryout', label: 'Tryout CBT', icon: 'monitor-check' },
+            { id: 'tagihan', label: 'Tagihan Ortu', icon: 'message-square-warning' },
+            { id: 'keuangan', label: 'Keuangan', icon: 'bar-chart-3' },
+          ]}
+        ];
+      } else if (currentUser.role === 'pengajar') {
+        groups = [
+          { label: 'AKADEMIK', items: [
+            { id: 'presensi', label: 'Presensi', icon: 'clipboard-check' },
+            { id: 'materi', label: 'Materi', icon: 'book-open' },
+            { id: 'perkembangan', label: 'Perkembangan', icon: 'trending-up' },
+            { id: 'jadwal', label: 'Jadwal Mengajar', icon: 'calendar-days' },
+          ]}
+        ];
+      } else {
+        groups = [
+          { label: 'AKADEMIK', items: [
+            { id: 'tryout', label: 'Tryout CBT', icon: 'monitor-check' },
+            { id: 'presensi', label: 'Presensi', icon: 'clipboard-check' },
+            { id: 'materi', label: 'Materi', icon: 'book-open' },
+            { id: 'perkembangan', label: 'Perkembangan', icon: 'trending-up' },
+            { id: 'jadwal', label: 'Jadwal Bimbel', icon: 'calendar-days' },
+          ]}
+        ];
+      }
+
+      nav.innerHTML = groups.map(g => `
+        <div>
+          <p class="px-5 mb-1.5 text-[11px] font-semibold tracking-wider text-ivory/55">${g.label}</p>
+          <div class="space-y-0.5">
+            ${g.items.map(i => {
+              const active = currentPage === i.id;
+              return `
+                <button onclick="navigate('${i.id}')" class="w-full flex items-center gap-3 px-5 py-2.5 text-left transition hover:bg-ivory/10 ${active ? 'bg-ivory/15 font-semibold text-white border-l-4 border-gold pl-4' : 'text-ivory/80'}">
+                  <i data-lucide="${i.icon}" class="w-4 h-4"></i><span>${i.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+      refreshIcons();
+    }
+
+    function navigate(page, pushHistory = true) {
+      if (cbtTimerInterval && page !== 'tryout') { clearInterval(cbtTimerInterval); cbtTimerInterval = null; }
+      if (pushHistory && currentPage !== page) navHistory.push(currentPage);
+      currentPage = page;
+      renderSidebar();
+      const map = {
+        dashboard: 'Dashboard', siswa: 'Siswa', pengajar: 'Pengajar', rombel: 'Rombel & Atur Jadwal',
+        paket: 'Kelola Paket Program', jadwal: 'Jadwal Belajar (Otomatis)', presensi: 'Presensi',
+        materi: 'Materi', tryout: 'Tryout CBT', tagihan: 'Pengingat Tagihan Ortu',
+        keuangan: 'Keuangan', perkembangan: 'Perkembangan'
+      };
+      document.getElementById('page-title').textContent = map[page] || 'Portal';
+      const el = document.getElementById('dashboard-content');
+
+      if (page === 'dashboard') renderAdminDashboard(el);
+      else if (page === 'siswa') renderSiswa(el);
+      else if (page === 'pengajar') renderPengajar(el);
+      else if (page === 'rombel') renderRombel(el);
+      else if (page === 'jadwal') renderJadwalPage(el);
+      else if (page === 'paket') renderPaketEditor(el);
+      else if (page === 'materi') renderMateri(el);
+      else if (page === 'tryout') renderTryoutPage(el);
+      else if (page === 'presensi') renderPresensi(el);
+      else if (page === 'tagihan') renderTagihanOrtu(el);
+      else if (page === 'keuangan') renderKeuangan(el);
+      else if (page === 'perkembangan') renderPerkembangan(el);
+      refreshIcons();
+    }
+
+    function delTryout(id) {
+      db.tryouts = db.tryouts.filter(t => t.id !== id);
+      saveDB();
+      toast('Tryout dihapus.');
+      renderTryoutPage(document.getElementById('dashboard-content'));
+    }
+
+    function copyText(txt, msg) {
+      navigator.clipboard?.writeText(txt).then(() => toast(msg)).catch(() => toast(msg));
+    }
+
+    function startCbt(id) {
+      window._activeCbtId = id;
+      window._cbtResult = null;
+      navigate('tryout', false);
+    }
+
+    // ---- ADMIN DASHBOARD ----
+    function renderAdminDashboard(el) {
+      const hadirToday = db.presensiSiswa.filter(p => p.tanggal === '2026-12-22' && p.status === 'Hadir').length;
+      el.innerHTML = `
+        <div class="grid gap-6 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-4 space-y-4">
+            <div onclick="navigate('siswa')" class="cursor-pointer rounded-xl bg-[#E86A58] p-5 text-white shadow-sm flex items-center justify-between hover:opacity-95">
+              <div><p class="text-4xl font-bold mb-1">${db.siswa.length}</p><p class="text-lg font-semibold">Siswa</p><p class="text-xs text-white/85">Total Siswa</p></div>
+              <i data-lucide="graduation-cap" class="w-14 h-14 text-white/30"></i>
+            </div>
+            <div onclick="navigate('pengajar')" class="cursor-pointer rounded-xl bg-[#3AA16A] p-5 text-white shadow-sm flex items-center justify-between hover:opacity-95">
+              <div><p class="text-4xl font-bold mb-1">${db.pengajar.length}</p><p class="text-lg font-semibold">Pengajar</p><p class="text-xs text-white/85">Total Pengajar</p></div>
+              <i data-lucide="user-check" class="w-14 h-14 text-white/30"></i>
+            </div>
+            <div onclick="navigate('rombel')" class="cursor-pointer rounded-xl bg-[#27A3C8] p-5 text-white shadow-sm flex items-center justify-between hover:opacity-95">
+              <div><p class="text-4xl font-bold mb-1">${db.rombel.length}</p><p class="text-lg font-semibold">Rombel</p><p class="text-xs text-white/85">Total Rombel</p></div>
+              <i data-lucide="school" class="w-14 h-14 text-white/30"></i>
+            </div>
+            <div onclick="navigate('presensi')" class="cursor-pointer rounded-xl bg-[#2C6FB2] p-5 text-white shadow-sm flex items-center justify-between hover:opacity-95">
+              <div><p class="text-4xl font-bold mb-1">${hadirToday}</p><p class="text-lg font-semibold">Hadir</p><p class="text-xs text-white/85">Hadir Hari Ini</p></div>
+              <i data-lucide="check-square" class="w-14 h-14 text-white/30"></i>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 rounded-xl border border-forest/15 bg-[#FAF7F0] shadow-sm overflow-hidden">
+            <div class="flex items-center justify-between border-b border-forest/10 px-5 py-3.5">
+              <div class="flex items-center gap-2 font-semibold text-forest">
+                <i data-lucide="calendar-days" class="w-4 h-4 text-pine"></i> Jadwal Belajar
+              </div>
+              <span class="text-xs text-forest/65">Periode otomatis: tgl 5 s.d. tgl 4 (maks. 8 pertemuan)</span>
+            </div>
+            <div id="calendar-body" class="p-5"></div>
+          </div>
+        </div>
+      `;
+      renderCalendar();
+    }
+
+    function shiftMonth(delta) {
+      calDate = new Date(calDate.getFullYear(), calDate.getMonth() + delta, 1);
+      renderCalendar();
+      refreshIcons();
+    }
+    function selectCalDay(ds) {
+      selectedCalDate = ds;
+      renderCalendar();
+      refreshIcons();
+    }
+
+    function renderCalendar() {
+      const box = document.getElementById('calendar-body');
+      if (!box) return;
+      const year = calDate.getFullYear(), month = calDate.getMonth();
+      const firstDay = new Date(year, month, 1).getDay();
+      const offset = firstDay === 0 ? 6 : firstDay - 1;
+      const days = new Date(year, month + 1, 0).getDate();
+      const sessionsMap = getAllSessionsMap(year, month);
+
+      let cells = '';
+      for (let i = 0; i < offset; i++) cells += `<div class="h-16 border border-forest/10 bg-white/40"></div>`;
+      for (let d = 1; d <= days; d++) {
+        const ds = `${year}-${pad2(month + 1)}-${pad2(d)}`;
+        const daySess = sessionsMap[ds] || [];
+        const isSun = new Date(year, month, d).getDay() === 0;
+        const isSel = ds === selectedCalDate;
+        const isTodayMark = ds === '2026-12-22';
+        cells += `
+          <button onclick="selectCalDay('${ds}')" class="h-16 border border-forest/10 p-1.5 text-left align-top hover:bg-sage/60 transition ${isSel ? 'bg-sage/70 ring-2 ring-inset ring-gold' : (isTodayMark ? 'bg-sage/40' : 'bg-white')}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold ${isSun ? 'text-red-600' : 'text-forest'}">${d}</span>
+            </div>
+            ${daySess.length ? `<div class="mt-2 flex flex-wrap gap-1">${daySess.map(() => `<span class="h-2 w-2 rounded-full bg-pine"></span>`).join('')}</div>` : ''}
+          </button>`;
+      }
+
+      const selSess = sessionsMap[selectedCalDate] || [];
+      box.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <button onclick="shiftMonth(-1)" class="rounded border border-forest/25 bg-white px-2.5 py-1 hover:bg-sage"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+          <h4 class="font-serif text-lg font-bold text-forest">${BULAN_ID[month].toUpperCase()} ${year}</h4>
+          <button onclick="shiftMonth(1)" class="rounded border border-forest/25 bg-white px-2.5 py-1 hover:bg-sage"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+        </div>
+        <div class="grid grid-cols-7 text-center text-xs font-semibold text-forest/70 mb-1">
+          <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div class="text-red-600">Min</div>
+        </div>
+        <div class="grid grid-cols-7 mb-4">${cells}</div>
+        <div class="rounded-lg bg-white border border-forest/10 p-4">
+          <p class="text-sm font-bold text-forest mb-2">Jadwal Tanggal ${selectedCalDate}</p>
+          ${selSess.length ? `
+            <div class="space-y-2">
+              ${selSess.map(s => `
+                <div class="flex items-center justify-between rounded-lg bg-sage/50 px-3.5 py-2 text-xs">
+                  <div>
+                    <p class="font-bold text-forest">${s.rombelNama} <span class="font-normal text-forest/70">(${s.paketNama})</span></p>
+                    <p class="text-forest/75">Pengajar: ${s.pengajar} · Pertemuan ke-${s.pertemuanKe}/8</p>
+                  </div>
+                  <span class="rounded bg-forest px-2.5 py-1 font-semibold text-ivory">${s.startTime} - ${s.endTime}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : '<p class="text-xs text-forest/60">Tidak ada kelas terjadwal pada tanggal ini.</p>'}
+        </div>`;
+    }
+
+    // ---- ROMBEL & JADWAL TERKUNCI ----
+    function renderRombel(el) {
+      const isAdmin = currentUser.role === 'admin';
+      el.innerHTML = `
+        ${isAdmin ? `
+        <div class="rounded-xl border border-forest/15 bg-white p-5 mb-6 shadow-sm">
+          <h3 class="font-bold text-forest text-lg mb-1">Tambah Rombel & Kunci Jadwal</h3>
+          <p class="text-xs text-forest/70 mb-4">Pilih <strong>1 sampai 2 hari</strong> per minggu dan tentukan jam A–B. Jadwal yang sudah dipakai rombel lain otomatis <strong>terkunci</strong>. Periode otomatis: <strong>tgl 5 s.d. tgl 4</strong> (maks. 8 pertemuan).</p>
+          <form onsubmit="addRombel(event)" class="space-y-4">
+            <div class="grid gap-3 md:grid-cols-3">
+              <div><label class="block text-xs font-semibold mb-1">Nama Rombel</label><input id="in-r-nama" required placeholder="Contoh: Explorer B" class="w-full rounded-lg border border-forest/20 px-3 py-2 text-sm" /></div>
+              <div><label class="block text-xs font-semibold mb-1">Paket Program</label><select id="in-r-pkg" class="w-full rounded-lg border border-forest/20 px-3 py-2 text-sm">${db.packages.map(p => `<option value="${p.id}">${p.nama} (${p.jenjang})</option>`).join('')}</select></div>
+              <div><label class="block text-xs font-semibold mb-1">Pengajar</label><input id="in-r-guru" required placeholder="Contoh: Dinda" class="w-full rounded-lg border border-forest/20 px-3 py-2 text-sm" /></div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-2">Pilih Hari Kelas (Wajib 1–2 hari):</label>
+              <div class="flex flex-wrap gap-2">
+                ${DAYS_LIST.map(d => `
+                  <label class="inline-flex items-center gap-1.5 rounded-lg border border-forest/25 bg-ivory px-3 py-1.5 text-xs font-medium cursor-pointer hover:bg-sage">
+                    <input type="checkbox" name="r-day" value="${d.idx}" onchange="enforceMaxTwoDays(this)" class="accent-forest" />
+                    <span>${d.name}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+            <div class="grid gap-3 md:grid-cols-3 items-end">
+              <div><label class="block text-xs font-semibold mb-1">Jam Mulai (A)</label><input id="in-r-start" type="time" required value="16:00" class="w-full rounded-lg border border-forest/20 px-3 py-2 text-sm" /></div>
+              <div><label class="block text-xs font-semibold mb-1">Jam Selesai (B)</label><input id="in-r-end" type="time" required value="17:30" class="w-full rounded-lg border border-forest/20 px-3 py-2 text-sm" /></div>
+              <button type="submit" class="rounded-lg bg-forest py-2.5 text-sm font-semibold text-ivory hover:bg-pine transition">Simpan & Kunci Jadwal</button>
+            </div>
+            <p id="rombel-error" class="hidden rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs font-semibold text-red-700"></p>
+          </form>
+        </div>` : ''}
+
+        <div class="grid gap-4 md:grid-cols-2">
+          ${db.rombel.map(r => {
+            const hariStr = (r.days || []).map(dayName).join(' & ');
+            const sessions = getPeriodSessionsForRombel(r, calDate.getFullYear(), calDate.getMonth());
+            return `
+            <div class="rounded-xl border border-forest/15 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="font-bold text-forest text-base">${r.nama} <span class="text-xs font-semibold bg-sage px-2.5 py-0.5 rounded-full ml-1">${getPkg(r.paketId).nama}</span></h4>
+                ${isAdmin ? `<button onclick="delRombel('${r.id}')" class="text-xs font-semibold text-red-600 hover:underline">Hapus</button>` : ''}
+              </div>
+              <p class="text-sm text-forest/80 flex items-center gap-2 mb-1">
+                <i data-lucide="lock" class="w-3.5 h-3.5 text-pine"></i>
+                <strong>${hariStr}</strong> · ${r.startTime} – ${r.endTime}
+              </p>
+              <p class="text-xs text-forest/70 mb-3">Pengajar: ${r.pengajar} · Maksimal 8 pertemuan/periode (tgl 5 – tgl 4)</p>
+              <div class="border-t border-forest/10 pt-2.5">
+                <p class="text-[11px] font-semibold text-forest/65 mb-1.5">Tanggal Otomatis Periode Ini (${sessions.length} pertemuan):</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${sessions.map(s => `<span class="rounded bg-sage px-2 py-0.5 text-[11px] font-medium text-forest">${s.date}</span>`).join('')}
+                </div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    function enforceMaxTwoDays(cb) {
+      const checked = document.querySelectorAll('input[name="r-day"]:checked');
+      if (checked.length > 2) { cb.checked = false; toast('Maksimal hanya boleh memilih 2 hari per rombel.'); }
+    }
+
+    function addRombel(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('rombel-error');
+      errEl.classList.add('hidden');
+      const selectedDays = Array.from(document.querySelectorAll('input[name="r-day"]:checked')).map(c => Number(c.value));
+      const startTime = document.getElementById('in-r-start').value;
+      const endTime = document.getElementById('in-r-end').value;
+
+      if (selectedDays.length < 1 || selectedDays.length > 2) {
+        errEl.textContent = 'Pilih minimal 1 hari dan maksimal 2 hari untuk rombel.'; errEl.classList.remove('hidden'); return;
+      }
+      if (timeToMin(startTime) >= timeToMin(endTime)) {
+        errEl.textContent = 'Jam selesai (B) harus lebih besar dari jam mulai (A).'; errEl.classList.remove('hidden'); return;
+      }
+      const conflict = isScheduleConflict(selectedDays, startTime, endTime);
+      if (conflict) {
+        errEl.textContent = `Jadwal TERKUNCI! Hari dan jam ${startTime}–${endTime} bentrok dengan rombel "${conflict.nama}" (${conflict.startTime}–${conflict.endTime}).`;
+        errEl.classList.remove('hidden'); return;
+      }
+
+      db.rombel.push({
+        id: 'R' + Date.now(), nama: document.getElementById('in-r-nama').value.trim(),
+        paketId: document.getElementById('in-r-pkg').value, pengajar: document.getElementById('in-r-guru').value.trim(),
+        days: selectedDays, startTime, endTime, totalSesi: 8
+      });
+      saveDB(); toast('Rombel disimpan & jadwal otomatis terhubung ke kalender!');
+      renderRombel(document.getElementById('dashboard-content'));
+    }
+
+    function delRombel(id) {
+      db.rombel = db.rombel.filter(r => r.id !== id);
+      saveDB(); toast('Rombel dihapus.'); renderRombel(document.getElementById('dashboard-content'));
+    }
+
+    function renderJadwalPage(el) {
+      el.innerHTML = `
+        <div class="rounded-xl border border-forest/15 bg-[#FAF7F0] shadow-sm overflow-hidden">
+          <div class="flex items-center justify-between border-b border-forest/10 px-5 py-3.5">
+            <div class="flex items-center gap-2 font-semibold text-forest"><i data-lucide="calendar-days" class="w-4 h-4 text-pine"></i> Kalender Jadwal Otomatis (Periode tgl 5 s.d. tgl 4)</div>
+          </div>
+          <div id="calendar-body" class="p-5"></div>
+        </div>
+      `;
+      renderCalendar();
+    }
+
+    // ---- EDIT SEMUA PAKET ----
+    function renderPaketEditor(el) {
+      el.innerHTML = `
+        <div class="grid gap-5 md:grid-cols-2">
+          ${db.packages.map(p => `
+            <form onsubmit="updatePkg(event, '${p.id}')" class="rounded-xl border border-forest/15 bg-white p-5 space-y-3 shadow-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-forest text-lg">Edit Paket: ${p.nama}</h3>
+                <span class="rounded-full bg-sage px-2.5 py-0.5 text-xs font-semibold">${p.jenjang}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-xs font-semibold">Nama Paket</label><input name="nama" value="${p.nama}" class="w-full rounded border border-forest/20 px-2.5 py-1.5 text-sm" /></div>
+                <div><label class="text-xs font-semibold">Jenjang</label><input name="jenjang" value="${p.jenjang}" class="w-full rounded border border-forest/20 px-2.5 py-1.5 text-sm" /></div>
+                <div><label class="text-xs font-semibold">Jumlah Pertemuan</label><input name="sesi" type="number" value="${p.sesi}" class="w-full rounded border border-forest/20 px-2.5 py-1.5 text-sm" /></div>
+                <div><label class="text-xs font-semibold">Harga / Bulan (Rp)</label><input name="harga" type="number" value="${p.harga}" class="w-full rounded border border-forest/20 px-2.5 py-1.5 text-sm" /></div>
+              </div>
+              <div><label class="text-xs font-semibold">Benefit Tryout</label><input name="benefit" value="${p.benefit}" class="w-full rounded border border-forest/20 px-2.5 py-1.5 text-sm" /></div>
+              <div><label class="text-xs font-semibold">Deskripsi</label><textarea name="deskripsi" rows="2" class="w-full rounded border border-forest/20 px-2.5 py-1.5 text-sm">${p.deskripsi}</textarea></div>
+              <button type="submit" class="rounded-lg bg-forest px-4 py-2 text-xs font-semibold text-white hover:bg-pine">Simpan Perubahan Paket</button>
+            </form>
+          `).join('')}
+        </div>`;
+    }
+    function updatePkg(e, id) {
+      e.preventDefault();
+      const f = e.target, pkg = db.packages.find(p => p.id === id);
+      pkg.nama = f.nama.value.trim(); pkg.jenjang = f.jenjang.value.trim(); pkg.sesi = Number(f.sesi.value);
+      pkg.harga = Number(f.harga.value); pkg.benefit = f.benefit.value.trim(); pkg.deskripsi = f.deskripsi.value.trim();
+      saveDB(); toast(`Paket ${pkg.nama} diperbarui.`);
+    }
+
+    // ---- SISWA ----
+    function renderSiswa(el) {
+      el.innerHTML = `
+        <div class="rounded-xl border border-forest/15 bg-white p-5 mb-6">
+          <h3 class="font-bold text-forest mb-3">Tambah Siswa & Hitung Tagihan Otomatis</h3>
+          <form onsubmit="addSiswa(event)" class="grid gap-3 md:grid-cols-3">
+            <input id="in-s-nama" required placeholder="Nama Siswa" class="rounded border border-forest/20 px-3 py-2 text-sm" />
+            <input id="in-s-kelas" required placeholder="Kelas (contoh: 5 SD / 8 SMP)" class="rounded border border-forest/20 px-3 py-2 text-sm" />
+            <input id="in-s-ortu" required placeholder="Nama Orang Tua" class="rounded border border-forest/20 px-3 py-2 text-sm" />
+            <input id="in-s-hportu" required placeholder="No. HP Ortu (contoh: 081234567890)" class="rounded border border-forest/20 px-3 py-2 text-sm" />
+            <input id="in-s-pin" required placeholder="PIN Login Siswa" class="rounded border border-forest/20 px-3 py-2 text-sm" />
+            <select id="in-s-pkg" onchange="previewTagihan()" class="rounded border border-forest/20 px-3 py-2 text-sm">${db.packages.map(p => `<option value="${p.id}">${p.nama} (${p.jenjang}) - ${rupiah(p.harga)}</option>`).join('')}</select>
+            <select id="in-s-rombel" class="rounded border border-forest/20 px-3 py-2 text-sm">${db.rombel.map(r => `<option value="${r.nama}">${r.nama}</option>`).join('')}</select>
+            <input id="in-s-tgl" type="date" required value="2026-12-22" onchange="previewTagihan()" class="rounded border border-forest/20 px-3 py-2 text-sm" />
+            <button type="submit" class="rounded bg-forest py-2 text-sm font-semibold text-white hover:bg-pine">Simpan Siswa</button>
+          </form>
+          <div id="preview-tagihan" class="mt-3 rounded bg-sage p-3 text-sm text-forest"></div>
+        </div>
+        <div class="rounded-xl border border-forest/15 bg-white overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-sage/60">
+              <tr>
+                <th class="px-4 py-3">Siswa</th><th class="px-4 py-3">Kelas</th><th class="px-4 py-3">Orang Tua</th>
+                <th class="px-4 py-3">No. HP Ortu</th><th class="px-4 py-3">Paket & Rombel</th><th class="px-4 py-3">Tagihan</th><th class="px-4 py-3">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-forest/10">
+              ${db.siswa.map(s => `
+                <tr>
+                  <td class="px-4 py-3 font-semibold">${s.nama} <span class="block text-[11px] font-normal text-forest/60">PIN: ${s.pin}</span></td>
+                  <td class="px-4 py-3">${s.kelas || '-'}</td>
+                  <td class="px-4 py-3">${s.namaOrtu || '-'}</td>
+                  <td class="px-4 py-3 text-xs">${s.hpOrtu || '-'}</td>
+                  <td class="px-4 py-3">${getPkg(s.paketId).nama} (${s.rombel})</td>
+                  <td class="px-4 py-3 font-semibold text-pine">${rupiah(s.tagihan)}<span class="block text-[11px] font-normal text-forest/60">${s.statusBayar}</span></td>
+                  <td class="px-4 py-3"><button onclick="delSiswa('${s.id}')" class="text-xs text-red-600 hover:underline">Hapus</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>`;
+      previewTagihan();
+    }
+    function previewTagihan() {
+      const pkgId = document.getElementById('in-s-pkg')?.value, tgl = document.getElementById('in-s-tgl')?.value, box = document.getElementById('preview-tagihan');
+      if (!pkgId || !tgl || !box) return;
+      const r = hitungTagihan(pkgId, tgl);
+      box.innerHTML = `<strong>Tagihan Orang Tua:</strong> ${rupiah(r.nominal)} — ${r.keterangan}`;
+    }
+    function addSiswa(e) {
+      e.preventDefault();
+      const paketId = document.getElementById('in-s-pkg').value;
+      const tglDaftar = document.getElementById('in-s-tgl').value;
+      const nama = document.getElementById('in-s-nama').value.trim();
+      const kelas = document.getElementById('in-s-kelas').value.trim();
+      const namaOrtu = document.getElementById('in-s-ortu').value.trim();
+      const hpOrtu = document.getElementById('in-s-hportu').value.trim();
+      const r = hitungTagihan(paketId, tglDaftar);
+      const newSiswa = {
+        id: 'S' + Date.now(), nama, kelas, namaOrtu, hpOrtu,
+        pin: document.getElementById('in-s-pin').value.trim(),
+        paketId, rombel: document.getElementById('in-s-rombel').value,
+        tglDaftar, tagihan: r.nominal, statusBayar: r.keterangan
+      };
+      db.siswa.push(newSiswa);
+      db.pembayaran.push({
+        id: 'PAY' + Date.now(), siswaId: newSiswa.id, siswa: nama,
+        paket: getPkg(paketId).nama, bulan: tglDaftar.slice(0, 7),
+        jumlah: r.nominal, status: r.keterangan, tanggal: tglDaftar
+      });
+      saveDB(); toast('Siswa ditambahkan & tagihan tercatat di Keuangan.');
+      renderSiswa(document.getElementById('dashboard-content'));
+    }
+    function delSiswa(id) { db.siswa = db.siswa.filter(s => s.id !== id); saveDB(); renderSiswa(document.getElementById('dashboard-content')); }
+
+    // ---- PENGAJAR, MATERI, PERKEMBANGAN ----
+    function renderPengajar(el) {
+      el.innerHTML = `
+        <div class="rounded-xl border border-forest/15 bg-white p-5 mb-6">
+          <form onsubmit="addPengajar(event)" class="grid gap-3 md:grid-cols-5">
+            <input id="in-p-nama" required placeholder="Nama Pengajar" class="rounded border border-forest/20 px-3 py-2 text-sm" />
+            <input id="in-p-pin" required placeholder="PIN Login" class="rounded border border-forest/20 px-3 py-2 text-sm" />
+            <select id="in-p-pkg" class="rounded border border-forest/20 px-3 py-2 text-sm">${db.packages.map(p => `<option value="${p.id}">${p.nama}</option>`).join('')}</select>
+            <input id="in-p-hp" required placeholder="No. HP" class="rounded border border-forest/20 px-3 py-2 text-sm" />
+            <button class="rounded bg-forest py-2 text-sm font-semibold text-white">Tambah</button>
+          </form>
+        </div>
+        <div class="rounded-xl border border-forest/15 bg-white overflow-x-auto">
+          <table class="w-full text-left text-sm"><thead class="bg-sage/60"><tr><th class="px-4 py-3">Nama</th><th class="px-4 py-3">PIN</th><th class="px-4 py-3">Paket</th><th class="px-4 py-3">No. HP</th><th class="px-4 py-3">Aksi</th></tr></thead>
+          <tbody class="divide-y divide-forest/10">${db.pengajar.map(p => `<tr><td class="px-4 py-3 font-semibold">${p.nama}</td><td class="px-4 py-3">${p.pin}</td><td class="px-4 py-3">${getPkg(p.paketId).nama}</td><td class="px-4 py-3">${p.hp}</td><td class="px-4 py-3"><button onclick="delPengajar('${p.id}')" class="text-xs text-red-600">Hapus</button></td></tr>`).join('')}</tbody></table>
+        </div>`;
+    }
+    function addPengajar(e) { e.preventDefault(); db.pengajar.push({ id:'P'+Date.now(), nama: document.getElementById('in-p-nama').value.trim(), pin: document.getElementById('in-p-pin').value.trim(), paketId: document.getElementById('in-p-pkg').value, hp: document.getElementById('in-p-hp').value.trim() }); saveDB(); renderPengajar(document.getElementById('dashboard-content')); }
+    function delPengajar(id) { db.pengajar = db.pengajar.filter(p => p.id !== id); saveDB(); renderPengajar(document.getElementById('dashboard-content')); }
+    function addMateri(e) { e.preventDefault(); db.materi.unshift({ id:'M'+Date.now(), paketId: document.getElementById('in-m-pkg').value, judul: document.getElementById('in-m-judul').value.trim(), link: document.getElementById('in-m-link').value.trim(), tanggal: '2026-12-22' }); saveDB(); renderMateri(document.getElementById('dashboard-content')); }
+
+    // ---- PRESENSI ----
+    function renderPresensi(el) {
+      const defaultTab = currentUser.role === 'pengajar' ? 'pengajar' : 'siswa';
+      const activeTab = window._presensiTab || defaultTab;
+
+      el.innerHTML = `
+        <div class="flex flex-wrap gap-2 mb-5">
+          ${currentUser.role !== 'pengajar' ? `
+            <button onclick="window._presensiTab='siswa'; renderPresensi(document.getElementById('dashboard-content'))"
+              class="rounded-lg px-4 py-2 text-sm font-semibold transition ${activeTab === 'siswa' ? 'bg-forest text-ivory' : 'bg-white border border-forest/25 text-forest hover:bg-sage'}">
+              Presensi Siswa
+            </button>` : ''}
+          ${currentUser.role !== 'siswa' ? `
+            <button onclick="window._presensiTab='pengajar'; renderPresensi(document.getElementById('dashboard-content'))"
+              class="rounded-lg px-4 py-2 text-sm font-semibold transition ${activeTab === 'pengajar' ? 'bg-forest text-ivory' : 'bg-white border border-forest/25 text-forest hover:bg-sage'}">
+              Presensi Pengajar
+            </button>` : ''}
+        </div>
+        <div id="presensi-panel"></div>
+      `;
+
+      const panel = document.getElementById('presensi-panel');
+      if (activeTab === 'pengajar' && currentUser.role !== 'siswa') {
+        renderPresensiPengajar(panel);
+      } else {
+        renderPresensiSiswa(panel);
+      }
+    }
+
+    function renderPresensiSiswa(panel) {
+      const isSiswa = currentUser.role === 'siswa';
+      const isAdmin = currentUser.role === 'admin';
+      const selMonth = window._psMonth || '2026-12';
+      const selRombel = window._psRombel || 'ALL';
+      const selNama = window._psNama || 'ALL';
+
+      const monthsSet = new Set(db.presensiSiswa.map(p => (p.tanggal || '').slice(0, 7)).filter(Boolean));
+      monthsSet.add('2026-12');
+      const months = Array.from(monthsSet).sort().reverse();
+
+      const namesSet = new Set([
+        ...db.siswa.map(s => s.nama),
+        ...db.presensiSiswa.map(p => p.siswa)
+      ].filter(Boolean));
+      const names = Array.from(namesSet).sort();
+
+      const filtered = db.presensiSiswa.filter(p => {
+        const okUser = !isSiswa || p.siswa === currentUser.data.nama;
+        const okMonth = !isAdmin || selMonth === 'ALL' || (p.tanggal || '').startsWith(selMonth);
+        const okRombel = !isAdmin || selRombel === 'ALL' || p.rombel === selRombel;
+        const okNama = !isAdmin || selNama === 'ALL' || p.siswa === selNama;
+        return okUser && okMonth && okRombel && okNama;
+      });
+
+      const rekapRows = db.rombel.map(r => {
+        const list = db.presensiSiswa.filter(p => {
+          const okMonth = selMonth === 'ALL' || (p.tanggal || '').startsWith(selMonth);
+          const okNama = selNama === 'ALL' || p.siswa === selNama;
+          return okMonth && okNama && p.rombel === r.nama;
+        });
+        return { rombel: r.nama, hadir: list.filter(x => x.status === 'Hadir').length, izin: list.filter(x => x.status === 'Izin').length, total: list.length };
+      });
+
+      const defaultRombel = isSiswa ? (currentUser.data.rombel || db.rombel[0]?.nama || 'Explorer A') : (db.rombel[0]?.nama || 'Explorer A');
+
+      panel.innerHTML = `
+        ${isSiswa ? `
+          <div class="rounded-xl border border-forest/15 bg-white p-5 mb-6">
+            <h3 class="font-bold text-forest mb-3">Isi Presensi Siswa</h3>
+            <form onsubmit="addPS(event)" class="grid gap-3 md:grid-cols-5">
+              <input id="ps-nama" readonly value="${currentUser.data.nama}" class="rounded border border-forest/20 bg-ivory px-3 py-2 text-sm font-semibold" />
+              <select id="ps-rombel" class="rounded border border-forest/20 px-3 py-2 text-sm">
+                ${db.rombel.map(r => `<option value="${r.nama}" ${r.nama === defaultRombel ? 'selected' : ''}>${r.nama}</option>`).join('')}
+              </select>
+              <input id="ps-tgl" type="date" required value="2026-12-22" class="rounded border border-forest/20 px-3 py-2 text-sm" />
+              <select id="ps-status" class="rounded border border-forest/20 px-3 py-2 text-sm"><option value="Hadir">Hadir</option><option value="Izin">Izin</option></select>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Bukti kehadiran/ketidakhadiran</label>
+                <input id="ps-file" type="file" accept="image/*,.pdf" required class="w-full rounded border border-forest/20 px-3 py-1.5 text-sm" />
+              </div>
+              <button class="md:col-span-5 rounded bg-forest py-2 text-sm font-semibold text-white hover:bg-pine">Kirim Presensi & Bukti kehadiran/ketidakhadiran</button>
+            </form>
+          </div>` : ''}
+        ${isAdmin ? `
+          <div class="rounded-xl border border-forest/15 bg-white p-5 mb-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-bold text-forest text-base">Rekap Presensi Siswa (Per Bulan, Rombel & Nama)</h3>
+              <div class="flex flex-wrap gap-2">
+                <select onchange="window._psMonth=this.value; renderPresensi(document.getElementById('dashboard-content'))" class="rounded border border-forest/20 px-3 py-1.5 text-sm">
+                  <option value="ALL" ${selMonth === 'ALL' ? 'selected' : ''}>Semua Bulan</option>
+                  ${months.map(m => `<option value="${m}" ${selMonth === m ? 'selected' : ''}>${m}</option>`).join('')}
+                </select>
+                <select onchange="window._psRombel=this.value; renderPresensi(document.getElementById('dashboard-content'))" class="rounded border border-forest/20 px-3 py-1.5 text-sm">
+                  <option value="ALL" ${selRombel === 'ALL' ? 'selected' : ''}>Semua Rombel</option>
+                  ${db.rombel.map(r => `<option value="${r.nama}" ${selRombel === r.nama ? 'selected' : ''}>${r.nama}</option>`).join('')}
+                </select>
+                <select onchange="window._psNama=this.value; renderPresensi(document.getElementById('dashboard-content'))" class="rounded border border-forest/20 px-3 py-1.5 text-sm">
+                  <option value="ALL" ${selNama === 'ALL' ? 'selected' : ''}>Semua Nama Siswa</option>
+                  ${names.map(n => `<option value="${n}" ${selNama === n ? 'selected' : ''}>${n}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-sage/60"><tr><th class="px-4 py-2.5">Rombel</th><th class="px-4 py-2.5">Hadir</th><th class="px-4 py-2.5">Izin</th><th class="px-4 py-2.5">Total</th></tr></thead>
+                <tbody class="divide-y divide-forest/10">
+                  ${rekapRows.map(rr => `<tr><td class="px-4 py-2.5 font-semibold">${rr.rombel}</td><td class="px-4 py-2.5 text-pine font-semibold">${rr.hadir}</td><td class="px-4 py-2.5 text-amber-700 font-semibold">${rr.izin}</td><td class="px-4 py-2.5">${rr.total}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>` : ''}
+        <div class="rounded-xl border border-forest/15 bg-white overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-sage/60"><tr><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Rombel</th><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Bukti kehadiran/ketidakhadiran</th><th class="px-4 py-3">Status</th>${isAdmin ? '<th class="px-4 py-3">Aksi</th>' : ''}</tr></thead>
+            <tbody class="divide-y divide-forest/10">
+              ${filtered.length ? filtered.map(p => `<tr><td class="px-4 py-3 font-semibold">${p.siswa}</td><td class="px-4 py-3">${p.rombel || '-'}</td><td class="px-4 py-3 text-xs">${p.tanggal}</td><td class="px-4 py-3 text-xs">${p.bukti}</td><td class="px-4 py-3"><span class="rounded px-2 py-0.5 text-xs font-semibold ${p.status === 'Izin' ? 'bg-amber-100 text-amber-800' : 'bg-sage text-forest'}">${p.status}</span></td>${isAdmin ? `<td class="px-4 py-3"><button onclick="hapusPresensi('presensiSiswa','${p.id}')" class="text-xs text-red-600 hover:underline">Hapus</button></td>` : ''}</tr>`).join('') : `<tr><td colspan="5" class="px-4 py-6 text-center text-forest/60">Belum ada presensi siswa.</td></tr>`}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function addPS(e) {
+      e.preventDefault();
+      const f = document.getElementById('ps-file').files[0];
+      db.presensiSiswa.unshift({ id:'PS'+Date.now(), siswa: document.getElementById('ps-nama').value.trim(), rombel: document.getElementById('ps-rombel').value, tanggal: document.getElementById('ps-tgl').value, status: document.getElementById('ps-status').value, bukti: f ? f.name : 'bukti.png' });
+      saveDB(); toast('Presensi siswa tersimpan.'); renderPresensi(document.getElementById('dashboard-content'));
+    }
+
+    function renderPresensiPengajar(panel) {
+      const isPengajar = currentUser.role === 'pengajar';
+      const isAdmin = currentUser.role === 'admin';
+      const defaultGuru = isPengajar ? currentUser.data.nama : '';
+      const selMonth = window._ppMonth || '2026-12';
+      const selNama = window._ppNama || 'ALL';
+
+      const monthsSet = new Set(db.presensiPengajar.map(p => (p.tanggal || '').slice(0, 7)).filter(Boolean));
+      monthsSet.add('2026-12');
+      const months = Array.from(monthsSet).sort().reverse();
+
+      const guruNamesSet = new Set([
+        ...db.pengajar.map(p => p.nama),
+        ...db.presensiPengajar.map(p => p.pengajar)
+      ].filter(Boolean));
+      const guruNames = Array.from(guruNamesSet).sort();
+
+      const rows = db.presensiPengajar.filter(p => {
+        const okUser = !isPengajar || p.pengajar === currentUser.data.nama;
+        const okMonth = !isAdmin || selMonth === 'ALL' || (p.tanggal || '').startsWith(selMonth);
+        const okNama = !isAdmin || selNama === 'ALL' || p.pengajar === selNama;
+        return okUser && okMonth && okNama;
+      });
+
+      const rekapGuruRows = guruNames
+        .filter(n => !isAdmin || selNama === 'ALL' || n === selNama)
+        .map(nama => {
+          const list = db.presensiPengajar.filter(p => {
+            const okMonth = selMonth === 'ALL' || (p.tanggal || '').startsWith(selMonth);
+            return okMonth && p.pengajar === nama;
+          });
+          return { nama, hadir: list.filter(x => x.status === 'Hadir').length, izin: list.filter(x => x.status === 'Izin').length, total: list.length };
+        });
+
+      panel.innerHTML = `
+        ${isPengajar ? `
+          <div class="rounded-xl border border-forest/15 bg-white p-5 mb-6">
+            <h3 class="font-bold text-forest mb-3">Isi Presensi Pengajar</h3>
+            <form onsubmit="addPP(event)" class="grid gap-3 md:grid-cols-3">
+              <div><label class="block text-xs font-semibold mb-1">Nama Pengajar</label><input id="pp-guru" readonly required value="${defaultGuru}" class="w-full rounded border border-forest/20 bg-ivory font-semibold px-3 py-2 text-sm" /></div>
+              <div><label class="block text-xs font-semibold mb-1">Rombel</label><select id="pp-rombel" class="w-full rounded border border-forest/20 px-3 py-2 text-sm">${db.rombel.map(r => `<option value="${r.nama}">${r.nama} (${r.startTime}-${r.endTime})</option>`).join('')}</select></div>
+              <div><label class="block text-xs font-semibold mb-1">Tanggal</label><input id="pp-tgl" type="date" required value="2026-12-22" class="w-full rounded border border-forest/20 px-3 py-2 text-sm" /></div>
+              <div><label class="block text-xs font-semibold mb-1">Status</label><select id="pp-status" class="w-full rounded border border-forest/20 px-3 py-2 text-sm"><option value="Hadir">Hadir</option><option value="Izin">Izin</option></select></div>
+              <div><label class="block text-xs font-semibold mb-1">Bukti kehadiran/ketidakhadiran</label><input id="pp-bukti-file" type="file" accept="image/*,.pdf" class="w-full rounded border border-forest/20 px-3 py-1.5 text-sm mb-1.5" /><input id="pp-bukti-text" placeholder="Atau tulis keterangan bukti (opsional)" class="w-full rounded border border-forest/20 px-3 py-1.5 text-xs" /></div>
+              <div><label class="block text-xs font-semibold mb-1">Catatan</label><input id="pp-cat" placeholder="Catatan mengajar / alasan izin..." class="w-full rounded border border-forest/20 px-3 py-2 text-sm" /></div>
+              <button class="md:col-span-3 rounded bg-forest py-2.5 text-sm font-semibold text-white hover:bg-pine">Simpan Presensi Pengajar</button>
+            </form>
+          </div>
+        ` : `
+          <div class="rounded-xl border border-forest/15 bg-white p-5 mb-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-forest text-base">Rekap Presensi Pengajar (Per Bulan & Per Nama)</h3>
+                <p class="text-xs text-forest/70 mt-0.5">Admin hanya dapat memantau rekap presensi pengajar. Pengisian presensi pengajar dilakukan langsung oleh akun pengajar.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select onchange="window._ppMonth=this.value; renderPresensi(document.getElementById('dashboard-content'))" class="rounded border border-forest/20 px-3 py-1.5 text-sm">
+                  <option value="ALL" ${selMonth === 'ALL' ? 'selected' : ''}>Semua Bulan</option>
+                  ${months.map(m => `<option value="${m}" ${selMonth === m ? 'selected' : ''}>${m}</option>`).join('')}
+                </select>
+                <select onchange="window._ppNama=this.value; renderPresensi(document.getElementById('dashboard-content'))" class="rounded border border-forest/20 px-3 py-1.5 text-sm">
+                  <option value="ALL" ${selNama === 'ALL' ? 'selected' : ''}>Semua Nama Pengajar</option>
+                  ${guruNames.map(n => `<option value="${n}" ${selNama === n ? 'selected' : ''}>${n}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-sage/60"><tr><th class="px-4 py-2.5">Nama Pengajar</th><th class="px-4 py-2.5">Hadir</th><th class="px-4 py-2.5">Izin</th><th class="px-4 py-2.5">Total</th></tr></thead>
+                <tbody class="divide-y divide-forest/10">
+                  ${rekapGuruRows.length ? rekapGuruRows.map(rr => `<tr><td class="px-4 py-2.5 font-semibold">${rr.nama}</td><td class="px-4 py-2.5 text-pine font-semibold">${rr.hadir}</td><td class="px-4 py-2.5 text-amber-700 font-semibold">${rr.izin}</td><td class="px-4 py-2.5">${rr.total}</td></tr>`).join('') : `<tr><td colspan="4" class="px-4 py-4 text-center text-forest/60">Belum ada data pengajar.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `}
+        <div class="rounded-xl border border-forest/15 bg-white overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-sage/60"><tr><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Rombel</th><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Bukti kehadiran/ketidakhadiran</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Catatan</th>${isAdmin ? '<th class="px-4 py-3">Aksi</th>' : ''}</tr></thead>
+            <tbody class="divide-y divide-forest/10">${rows.length ? rows.map(p => `<tr><td class="px-4 py-3 font-semibold">${p.pengajar}</td><td class="px-4 py-3">${p.rombel}</td><td class="px-4 py-3 text-xs">${p.tanggal}</td><td class="px-4 py-3 text-xs">${p.bukti || '-'}</td><td class="px-4 py-3"><span class="rounded px-2 py-0.5 text-xs font-semibold ${p.status === 'Izin' ? 'bg-amber-100 text-amber-800' : 'bg-sage text-forest'}">${p.status}</span></td><td class="px-4 py-3 text-xs">${p.catatan || '-'}</td>${isAdmin ? `<td class="px-4 py-3"><button onclick="hapusPresensi('presensiPengajar','${p.id}')" class="text-xs text-red-600 hover:underline">Hapus</button></td>` : ''}</tr>`).join('') : `<tr><td colspan="6" class="px-4 py-6 text-center text-forest/60">Belum ada presensi pengajar.</td></tr>`}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function addPP(e) {
+      e.preventDefault();
+      if (currentUser.role !== 'pengajar') {
+        toast('Hanya pengajar yang dapat mengisi presensi pengajar.');
+        return;
+      }
+      const file = document.getElementById('pp-bukti-file').files[0];
+      const textBukti = document.getElementById('pp-bukti-text').value.trim();
+      db.presensiPengajar.unshift({ id:'PG'+Date.now(), pengajar: currentUser.data.nama, rombel: document.getElementById('pp-rombel').value, tanggal: document.getElementById('pp-tgl').value, status: document.getElementById('pp-status').value, bukti: file ? file.name : (textBukti || 'Belum melampirkan bukti'), catatan: document.getElementById('pp-cat').value.trim() || '-' });
+      saveDB(); toast('Presensi pengajar tersimpan.'); renderPresensi(document.getElementById('dashboard-content'));
+    }
+
+    // ---- PENGINGAT TAGIHAN ORTU ----
+    function renderTagihanOrtu(el) {
+      const bulanAcuan = window._tagihanMonth || '2026-12';
+      const nextLabel = nextMonthLabel(bulanAcuan);
+      el.innerHTML = `
+        <div class="rounded-xl border border-forest/15 bg-white p-5 mb-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div><h3 class="font-bold text-forest text-lg">Pengingat Tagihan Bulan Selanjutnya</h3><p class="text-xs text-forest/70">Menanyakan dulu apakah Bapak/Ibu mau lanjut atau tidak, beserta total biaya les bulan <strong>${nextLabel}</strong>.</p></div>
+            <div class="flex items-center gap-2"><label class="text-xs font-semibold">Bulan Berjalan:</label><input type="month" value="${bulanAcuan}" onchange="window._tagihanMonth=this.value; renderTagihanOrtu(document.getElementById('dashboard-content'))" class="rounded-lg border border-forest/20 px-3 py-1.5 text-sm" /></div>
+          </div>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          ${db.siswa.map(s => {
+            const pkg = getPkg(s.paketId), total = Number(pkg.harga || s.tagihan || 0), msg = buildReminderMessage(s, bulanAcuan), waPhone = formatWaPhone(s.hpOrtu);
+            const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : '';
+            return `<div class="rounded-xl border border-forest/15 bg-white p-5 space-y-3 shadow-sm"><div class="flex items-start justify-between gap-2"><div><h4 class="font-bold text-forest text-base">${s.nama} <span class="text-xs font-normal text-forest/65">(${s.kelas || '-'})</span></h4><p class="text-xs text-forest/75">Ortu: <strong>${s.namaOrtu || '-'}</strong> · HP: ${s.hpOrtu || '-'}</p></div><span class="rounded-full bg-sage px-3 py-1 text-xs font-bold text-forest">${rupiah(total)}</span></div><textarea readonly rows="6" id="msg-${s.id}" class="w-full rounded-lg border border-forest/15 bg-ivory p-3 text-xs text-forest leading-relaxed">${msg}</textarea><div class="flex flex-wrap gap-2"><button onclick="copyText(document.getElementById('msg-${s.id}').value, 'Teks pengingat disalin.')" class="rounded-lg border border-forest/30 px-3.5 py-2 text-xs font-semibold text-forest hover:bg-sage">Salin Teks</button>${waUrl ? `<a href="${waUrl}" target="_blank" class="rounded-lg bg-forest px-3.5 py-2 text-xs font-semibold text-ivory hover:bg-pine">Kirim WhatsApp</a>` : `<span class="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-600">No. HP Ortu belum diisi</span>`}</div></div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    function renderPerkembangan(el) {
+      const canEdit = currentUser.role !== 'siswa';
+      const rows = canEdit ? db.perkembangan : db.perkembangan.filter(k => k.siswa === currentUser.data.nama);
+      el.innerHTML = `${canEdit ? `<div class="rounded-xl border border-forest/15 bg-white p-5 mb-6"><form onsubmit="addPerk(event)" class="grid gap-3 md:grid-cols-3"><select id="pk-s" class="rounded border border-forest/20 px-3 py-2 text-sm">${db.siswa.map(s => `<option>${s.nama}</option>`).join('')}</select><input id="pk-c" required placeholder="Catatan perkembangan..." class="rounded border border-forest/20 px-3 py-2 text-sm" /><button class="rounded bg-forest py-2 text-sm font-semibold text-white">Simpan</button></form></div>` : ''}<div class="space-y-3">${rows.map(k => `<div class="rounded-xl border border-forest/15 bg-white p-5"><p class="font-bold text-forest">${k.siswa} <span class="text-xs font-normal text-forest/60">· ${k.tanggal}</span></p><p class="text-sm mt-1">${k.catatan}</p></div>`).join('')}</div>`;
+    }
+    function addPerk(e) { e.preventDefault(); db.perkembangan.unshift({ siswa: document.getElementById('pk-s').value, tanggal: '2026-12-22', pengajar: currentUser.data.nama, catatan: document.getElementById('pk-c').value.trim() }); saveDB(); renderPerkembangan(document.getElementById('dashboard-content')); }
+
+    // ---- KEUANGAN TERPERINCI ----
+    function renderKeuangan(el) {
+      const monthsSet = new Set(db.pembayaran.map(p => p.bulan));
+      monthsSet.add('2026-12');
+      const months = Array.from(monthsSet).sort();
+      const selectedMonth = window._keuanganMonth || 'ALL';
+      const selectedStudent = window._keuanganStudent || 'ALL';
+      const filteredPay = db.pembayaran.filter(p => (selectedMonth === 'ALL' || p.bulan === selectedMonth) && (selectedStudent === 'ALL' || p.siswa === selectedStudent));
+      const totalFiltered = filteredPay.reduce((sum, p) => sum + Number(p.jumlah || 0), 0);
+      const rekapMap = {};
+      filteredPay.forEach(p => { if (!rekapMap[p.siswa]) rekapMap[p.siswa] = { siswa: p.siswa, paket: p.paket, total: 0, count: 0 }; rekapMap[p.siswa].total += Number(p.jumlah || 0); rekapMap[p.siswa].count += 1; });
+      const rekapList = Object.values(rekapMap).sort((a, b) => b.total - a.total);
+
+      el.innerHTML = `
+        <div class="rounded-xl border border-forest/15 bg-white p-5 mb-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3"><div><h3 class="font-bold text-forest text-lg">Keuangan & Rincian Per Siswa</h3><p class="text-xs text-forest/65">Otomatis Rp 0 jika belum ada pembayaran tercatat.</p></div><span class="rounded-full bg-sage px-4 py-1.5 text-sm font-bold text-forest">${rupiah(totalFiltered)}</span></div>
+          <div class="grid gap-3 md:grid-cols-3">
+            <div><label class="block text-xs font-semibold mb-1">Filter Bulan</label><select onchange="window._keuanganMonth=this.value; renderKeuangan(document.getElementById('dashboard-content'))" class="w-full rounded-lg border border-forest/20 px-3 py-2 text-sm"><option value="ALL" ${selectedMonth === 'ALL' ? 'selected' : ''}>Semua Bulan</option>${months.map(m => `<option value="${m}" ${selectedMonth === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+            <div><label class="block text-xs font-semibold mb-1">Filter Siswa</label><select onchange="window._keuanganStudent=this.value; renderKeuangan(document.getElementById('dashboard-content'))" class="w-full rounded-lg border border-forest/20 px-3 py-2 text-sm"><option value="ALL" ${selectedStudent === 'ALL' ? 'selected' : ''}>Semua Siswa</option>${db.siswa.map(s => `<option value="${s.nama}" ${selectedStudent === s.nama ? 'selected' : ''}>${s.nama}</option>`).join('')}</select></div>
+            <div class="flex items-end"><button onclick="resetKeuanganDummy()" class="w-full rounded-lg border border-red-300 bg-red-50 py-2 text-xs font-semibold text-red-700 hover:bg-red-100">Kosongkan Data (Mulai Rp 0)</button></div>
+          </div>
+          <form onsubmit="addPembayaranManual(event)" class="grid gap-3 md:grid-cols-5 pt-3 border-t border-forest/10">
+            <select id="pay-siswa" class="rounded-lg border border-forest/20 px-3 py-2 text-sm">${db.siswa.map(s => `<option value="${s.id}">${s.nama} (${getPkg(s.paketId).nama})</option>`).join('')}</select>
+            <input id="pay-bulan" type="month" required value="2026-12" class="rounded-lg border border-forest/20 px-3 py-2 text-sm" />
+            <input id="pay-jumlah" type="number" min="0" required placeholder="Nominal (Rp)" class="rounded-lg border border-forest/20 px-3 py-2 text-sm" />
+            <input id="pay-status" required value="Lunas" placeholder="Status / Keterangan" class="rounded-lg border border-forest/20 px-3 py-2 text-sm" />
+            <button type="submit" class="rounded-lg bg-forest py-2 text-sm font-semibold text-ivory hover:bg-pine">Catat Masuk</button>
+          </form>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-2 mb-6">
+          <div class="rounded-xl border border-forest/15 bg-white p-5"><h4 class="font-bold text-forest mb-3">Grafik Keseluruhan per Bulan</h4><canvas id="chartTotalBulan" height="160"></canvas></div>
+          <div class="rounded-xl border border-forest/15 bg-white p-5"><h4 class="font-bold text-forest mb-3">Grafik Per Siswa per Bulan</h4><canvas id="chartSiswaBulan" height="160"></canvas></div>
+        </div>
+        <div class="rounded-xl border border-forest/15 bg-white overflow-x-auto mb-6">
+          <h4 class="font-bold text-forest px-5 pt-4 pb-2">Rekap Masuk Uang Per Siswa</h4>
+          <table class="w-full text-left text-sm"><thead class="bg-sage/60"><tr><th class="px-4 py-3">Siswa</th><th class="px-4 py-3">Paket</th><th class="px-4 py-3">Transaksi</th><th class="px-4 py-3">Total Masuk</th></tr></thead><tbody class="divide-y divide-forest/10">${rekapList.length ? rekapList.map(r => `<tr><td class="px-4 py-3 font-semibold">${r.siswa}</td><td class="px-4 py-3">${r.paket}</td><td class="px-4 py-3">${r.count}x</td><td class="px-4 py-3 font-bold text-pine">${rupiah(r.total)}</td></tr>`).join('') : `<tr><td colspan="4" class="px-4 py-6 text-center text-forest/60">Belum ada data pembayaran.</td></tr>`}</tbody></table>
+        </div>
+        <div class="rounded-xl border border-forest/15 bg-white overflow-x-auto">
+          <h4 class="font-bold text-forest px-5 pt-4 pb-2">Riwayat Pembayaran Detail</h4>
+          <table class="w-full text-left text-sm"><thead class="bg-sage/60"><tr><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Bulan</th><th class="px-4 py-3">Siswa</th><th class="px-4 py-3">Nominal</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Aksi</th></tr></thead><tbody class="divide-y divide-forest/10">${filteredPay.length ? filteredPay.map(p => `<tr><td class="px-4 py-3 text-xs">${p.tanggal}</td><td class="px-4 py-3 text-xs">${p.bulan}</td><td class="px-4 py-3 font-semibold">${p.siswa}</td><td class="px-4 py-3 font-semibold text-pine">${rupiah(p.jumlah)}</td><td class="px-4 py-3 text-xs">${p.status}</td><td class="px-4 py-3"><button onclick="delPembayaran('${p.id}')" class="text-xs text-red-600 hover:underline">Hapus</button></td></tr>`).join('') : `<tr><td colspan="6" class="px-4 py-6 text-center text-forest/60">Tidak ada transaksi pada filter ini.</td></tr>`}</tbody></table>
+        </div>`;
+
+      const totalPerMonth = months.map(m => db.pembayaran.filter(p => p.bulan === m).reduce((s, p) => s + Number(p.jumlah || 0), 0));
+      if (totalChartInstance) totalChartInstance.destroy();
+      totalChartInstance = new Chart(document.getElementById('chartTotalBulan'), { type: 'bar', data: { labels: months, datasets: [{ label: 'Total Masuk (Rp)', data: totalPerMonth, backgroundColor: '#2D5A43', borderRadius: 6 }] }, options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } });
+      const palette = ['#2D5A43', '#C9A227', '#2C6FB2', '#E86A58', '#6B4C9A', '#1F8A70'];
+      const studentNames = selectedStudent === 'ALL' ? Array.from(new Set(db.pembayaran.map(p => p.siswa))) : [selectedStudent];
+      const datasets = studentNames.map((nama, idx) => ({ label: nama, data: months.map(m => db.pembayaran.filter(p => p.bulan === m && p.siswa === nama).reduce((s, p) => s + Number(p.jumlah || 0), 0)), backgroundColor: palette[idx % palette.length], borderRadius: 4 }));
+      if (studentChartInstance) studentChartInstance.destroy();
+      studentChartInstance = new Chart(document.getElementById('chartSiswaBulan'), { type: 'bar', data: { labels: months, datasets }, options: { responsive: true, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } } } });
+    }
+
+    function addPembayaranManual(e) {
+      e.preventDefault();
+      const sId = document.getElementById('pay-siswa').value, siswaObj = db.siswa.find(s => s.id === sId);
+      if (!siswaObj) return;
+      db.pembayaran.push({ id: 'PAY' + Date.now(), siswaId: siswaObj.id, siswa: siswaObj.nama, paket: getPkg(siswaObj.paketId).nama, bulan: document.getElementById('pay-bulan').value, jumlah: Number(document.getElementById('pay-jumlah').value || 0), status: document.getElementById('pay-status').value.trim(), tanggal: new Date().toISOString().slice(0, 10) });
+      saveDB(); toast('Pembayaran siswa tercatat.'); renderKeuangan(document.getElementById('dashboard-content'));
+    }
+    function delPembayaran(id) { db.pembayaran = db.pembayaran.filter(p => p.id !== id); saveDB(); toast('Data pembayaran dihapus.'); renderKeuangan(document.getElementById('dashboard-content')); }
+    function resetKeuanganDummy() { db.pembayaran = []; saveDB(); toast('Data keuangan dikosongkan (Rp 0).'); renderKeuangan(document.getElementById('dashboard-content')); }
+
+    // ---- INIT ----
+    function initApp() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const hash = (window.location.hash || '').toLowerCase();
+      isAdminUrlMode = urlParams.get('page') === 'admin' || urlParams.get('akses') === 'admin' || hash === '#admin';
+
+      renderLandingHeaderActions();
+      renderLandingPackages();
+
+      const secretBtn = document.getElementById('secret-logo-btn');
+      let secretClicks = 0, secretTimer = null;
+      if (secretBtn) {
+        secretBtn.addEventListener('click', () => {
+          secretClicks++;
+          clearTimeout(secretTimer);
+          secretTimer = setTimeout(() => secretClicks = 0, 2000);
+          if (secretClicks >= 5) { secretClicks = 0; isAdminUrlMode = true; renderLandingHeaderActions(); openLoginModal('admin'); }
+        });
+      }
+
+      const tryoutParam = urlParams.get('tryout');
+      if (tryoutParam) {
+        pendingTryoutId = tryoutParam;
+        openLoginModal('siswa');
+        toast('Silakan login siswa untuk membuka CBT Tryout.');
+      } else if (isAdminUrlMode) {
+        openLoginModal('admin');
+      }
+      refreshIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+    </script>   <!-- penutup script lama, sudah ada -->
+
+  <script>
+  /* Tambahan Pi Room: hapus materi + CBT otomatis dari file .docx */
+
+const gaya = document.createElement('style');
+gaya.textContent = '.isi img{max-width:100%;height:auto}.isi table{border-collapse:collapse;margin:6px 0}.isi td,.isi th{border:1px solid #223A2B55;padding:4px 10px}.isi p{margin:2px 0}';
+document.head.appendChild(gaya);
+
+const muatSkrip = src => new Promise((ok, gagal) => {
+  const s = document.createElement('script');
+  s.src = src; s.onload = ok; s.onerror = gagal;
+  document.head.appendChild(s);
+});
+const pustaka = muatSkrip('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js')
+  .then(() => muatSkrip('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js'));
+
+const aman = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const isiHalaman = () => document.getElementById('dashboard-content');
+const kotak = 'rounded-xl border border-forest/15 bg-white p-5';
+const input = 'rounded border border-forest/20 px-3 py-2 text-sm';
+const tombol = 'rounded-lg bg-forest px-4 py-2 text-sm font-semibold text-ivory hover:bg-pine';
+
+/* ---------- MATERI ---------- */
+renderMateri = function (el) {
+  const bisaEdit = currentUser.role !== 'siswa';
+  const daftar = bisaEdit ? db.materi : db.materi.filter(m => m.paketId === currentUser.data.paketId);
+  el.innerHTML = `
+    ${bisaEdit ? `<div class="${kotak} mb-6"><form onsubmit="addMateri(event)" class="grid gap-3 md:grid-cols-4">
+      <select id="in-m-pkg" class="${input}">${db.packages.map(p => `<option value="${p.id}">${p.nama}</option>`).join('')}</select>
+      <input id="in-m-judul" required placeholder="Judul materi" class="${input}">
+      <input id="in-m-link" type="url" required placeholder="Link materi" class="${input}">
+      <button class="${tombol}">Simpan</button></form></div>` : ''}
+    <div class="grid gap-4 md:grid-cols-2">${daftar.map(m => `
+      <div class="${kotak}">
+        <span class="text-xs bg-sage px-2 py-0.5 rounded-full font-semibold">${getPkg(m.paketId).nama}</span>
+        <h4 class="font-bold text-forest mt-2">${aman(m.judul)}</h4>
+        <div class="mt-2 flex justify-between text-sm font-semibold">
+          <a href="${aman(m.link)}" target="_blank" class="text-pine underline">Buka materi</a>
+          ${bisaEdit ? `<button onclick="hapusMateri('${m.id}')" class="text-red-600 hover:underline">Hapus</button>` : ''}
+        </div>
+      </div>`).join('') || `<p class="text-sm">Belum ada materi.</p>`}</div>`;
+};
+function hapusMateri(id) {
+  if (!confirm('Hapus materi ini?')) return;
+  db.materi = db.materi.filter(m => m.id !== id);
+  saveDB(); toast('Materi dihapus.'); renderMateri(isiHalaman());
+}
+
+/* ---------- BACA DOKUMEN ---------- */
+// Mengubah penomoran otomatis (1. / A.) menjadi teks biasa agar tidak hilang
+async function tulisNomor(buffer) {
+  const zip = await JSZip.loadAsync(buffer);
+  const fileNum = zip.file('word/numbering.xml');
+  if (!fileNum) return buffer;
+  const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const baca = s => new DOMParser().parseFromString(s, 'application/xml');
+  const semua = (n, t) => Array.from(n.getElementsByTagNameNS(W, t));
+  const nilai = (n, t) => semua(n, t)[0]?.getAttributeNS(W, 'val');
+  const num = baca(await fileNum.async('string'));
+  const doc = baca(await zip.file('word/document.xml').async('string'));
+  const abstrak = {}, peta = {}, hitung = {};
+  semua(num, 'abstractNum').forEach(a => {
+    const lv = {};
+    semua(a, 'lvl').forEach(l => lv[l.getAttributeNS(W, 'ilvl')] = { fmt: nilai(l, 'numFmt'), mulai: Number(nilai(l, 'start') || 1) });
+    abstrak[a.getAttributeNS(W, 'abstractNumId')] = lv;
+  });
+  semua(num, 'num').forEach(n => peta[n.getAttributeNS(W, 'numId')] = abstrak[nilai(n, 'abstractNumId')]);
+  semua(doc, 'p').forEach(p => {
+    const np = semua(p, 'numPr')[0];
+    if (!np) return;
+    const id = nilai(np, 'numId'), lv = Number(nilai(np, 'ilvl') || 0), aturan = peta[id]?.[lv];
+    if (!aturan) return;
+    const h = hitung[id] || (hitung[id] = []);
+    h[lv] = h[lv] === undefined ? aturan.mulai : h[lv] + 1;
+    h.length = lv + 1;
+    let label = '';
+    if (aturan.fmt === 'decimal') label = h[lv] + '. ';
+    else if (/Letter$/.test(aturan.fmt)) label = String.fromCharCode(64 + h[lv]) + '. ';
+    if (!label) return;
+    const r = doc.createElementNS(W, 'w:r'), t = doc.createElementNS(W, 'w:t');
+    t.setAttribute('xml:space', 'preserve'); t.textContent = label; r.appendChild(t);
+    const ppr = semua(p, 'pPr')[0];
+    p.insertBefore(r, ppr ? ppr.nextSibling : p.firstChild);
+    np.remove();
+  });
+  zip.file('word/document.xml', new XMLSerializer().serializeToString(doc));
+  return zip.generateAsync({ type: 'arraybuffer' });
+}
+
+function buangAwalan(el, n) {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let node;
+  while (n > 0 && (node = w.nextNode())) {
+    const k = Math.min(n, node.length);
+    node.deleteData(0, k); n -= k;
+  }
+  return el.innerHTML;
+}
+
+function uraiSoal(html) {
+  const sumber = new DOMParser().parseFromString(html, 'text/html');
+  const baris = [];
+  const ambil = el => {
+    if (el.tagName === 'OL' || el.tagName === 'UL') return Array.from(el.children).forEach(ambil);
+    if (el.tagName === 'TABLE') return baris.push({ html: el.outerHTML, teks: '' });
+    el.innerHTML.split(/<br\s*\/?>/i).forEach(potong => {
+      const p = document.createElement('p'); p.innerHTML = potong;
+      if (p.textContent.trim() || p.querySelector('img')) baris.push({ el: p, html: potong, teks: p.textContent });
+    });
+  };
+  Array.from(sumber.body.children).forEach(ambil);
+
+  const soal = [];
+  let s = null, bagian = '';
+  baris.forEach(b => {
+    let m;
+    if ((m = b.teks.match(/^\s*(\d+)\.(\s+|$)/))) {
+      s = { no: soal.length + 1, tanya: '', opsi: [], kunci: '', bahas: '' };
+      soal.push(s); bagian = 'tanya';
+      s.tanya = `<p>${buangAwalan(b.el, m[0].length)}</p>`;
+    } else if (!s) {
+      return; // judul/petunjuk sebelum soal nomor 1
+    } else if ((m = b.teks.match(/^\s*(kunci|jawaban)\s*:\s*/i))) {
+      s.kunci = b.teks.slice(m[0].length).trim(); bagian = 'kunci';
+    } else if ((m = b.teks.match(/^\s*pembahasan\s*:\s*/i))) {
+      bagian = 'bahas'; s.bahas += `<p>${buangAwalan(b.el, m[0].length)}</p>`;
+    } else if (bagian !== 'bahas' && (m = b.teks.match(/^\s*[A-Za-z][.)](\s+|$)/))) {
+      s.opsi.push(`<p>${buangAwalan(b.el, m[0].length)}</p>`); bagian = 'opsi';
+    } else {
+      const tambah = b.el ? `<p>${b.html}</p>` : b.html;
+      if (bagian === 'opsi') s.opsi[s.opsi.length - 1] += tambah;
+      else if (bagian === 'bahas') s.bahas += tambah;
+      else s.tanya += tambah;
+    }
+  });
+  return soal;
+}
+
+let drafSoal = null;
+async function bacaDokumen(inp) {
+  const pratinjau = document.getElementById('to-pratinjau');
+  drafSoal = null;
+  if (!inp.files[0]) return;
+  pratinjau.textContent = 'Membaca dokumen...';
+  try {
+    await pustaka;
+    const buffer = await tulisNomor(await inp.files[0].arrayBuffer());
+    const hasil = await mammoth.convertToHtml({ arrayBuffer: buffer });
+    const soal = uraiSoal(hasil.value);
+    const salah = soal.filter(s => !s.kunci || (s.opsi.length && !/^[A-E]$/i.test(s.kunci)) || s.opsi.length === 1 || s.opsi.length > 5).map(s => s.no);
+    if (!soal.length) { pratinjau.textContent = 'Tidak ada soal terbaca. Awali tiap soal dengan "1.", "2.", dan seterusnya.'; return; }
+    if (!salah.length) drafSoal = soal;
+    pratinjau.innerHTML = `
+      <p class="font-bold mb-2 ${salah.length ? 'text-red-700' : 'text-pine'}">${soal.length} soal terbaca. ${salah.length ? 'Periksa pilihan/kunci soal nomor ' + salah.join(', ') + ', lalu unggah ulang.' : 'Cek pratinjau, lalu simpan.'}</p>
+      <div class="max-h-80 overflow-y-auto space-y-3">${soal.map(s => `
+        <div class="rounded border border-forest/15 p-3 isi"><b>Soal ${s.no}</b>${s.tanya}
+        ${s.opsi.map((o, i) => `<div class="flex gap-2"><b>${'ABCDE'[i] || '?'}.</b><div>${o}</div></div>`).join('')}
+        <p class="text-pine">Kunci: ${aman(s.kunci || 'belum ada')}</p></div>`).join('')}</div>`;
+  } catch (e) {
+    pratinjau.textContent = 'Gagal membaca. Pastikan file .docx dan internet aktif.';
+  }
+}
+
+/* ---------- TRYOUT CBT ---------- */
+renderTryoutPage = function (el) {
+  const admin = currentUser.role === 'admin';
+  const aktif = db.tryouts.find(t => t.id === window._activeCbtId && t.soal);
+  if (aktif) return renderCbtRunner(el, aktif);
+  const daftar = db.tryouts.filter(t => t.soal && (admin || t.paketId === currentUser.data.paketId));
+  const riwayat = db.tryoutResults.filter(r => admin || r.siswa === currentUser.data.nama);
+  drafSoal = null;
+  el.innerHTML = `
+    ${admin ? `<form onsubmit="addTryout(event)" class="${kotak} mb-6 space-y-3">
+      <h3 class="font-bold text-lg">Buat tryout dari dokumen</h3>
+      <p class="text-xs">Di Google Docs pilih File, Download, Microsoft Word (.docx). Lalu unggah di sini.</p>
+      <div class="grid gap-3 md:grid-cols-3">
+        <input id="to-judul" required placeholder="Judul tryout" class="${input}">
+        <select id="to-pkg" class="${input}">${db.packages.map(p => `<option value="${p.id}">${p.nama} (${p.jenjang})</option>`).join('')}</select>
+        <input id="to-durasi" type="number" min="5" max="240" value="45" required class="${input}">
+      </div>
+      <input type="file" accept=".docx" required onchange="bacaDokumen(this)" class="${input} w-full">
+      <div id="to-pratinjau" class="text-sm"></div>
+      <button class="${tombol}">Simpan tryout</button></form>` : ''}
+    <div class="grid gap-4 md:grid-cols-2 mb-6">${daftar.map(t => `
+      <div class="${kotak}"><h4 class="font-bold">${aman(t.judul)}</h4>
+        <p class="text-xs mb-3">${getPkg(t.paketId).nama}, ${t.soal.length} soal, ${t.durasiMenit} menit</p>
+        <div class="flex gap-3">
+          <button onclick="startCbt('${t.id}')" class="${tombol}">Kerjakan</button>
+          <button onclick="copyText(buildTryoutLink('${t.id}'),'Link disalin.')" class="text-sm font-semibold underline">Salin link</button>
+          ${admin ? `<button onclick="delTryout('${t.id}')" class="text-sm font-semibold text-red-600">Hapus</button>` : ''}
+        </div></div>`).join('') || `<p class="text-sm">Belum ada tryout.</p>`}</div>
+    <div class="${kotak}"><h4 class="font-bold mb-2">Riwayat hasil</h4>${riwayat.map(r => `
+      <p class="text-sm border-t border-forest/10 py-2">${aman(r.siswa)}, ${aman(r.tryoutJudul)}: <b>${r.skor}</b> (${r.benar}/${r.total}), ${r.tanggal}</p>`).join('') || `<p class="text-sm">Belum ada hasil.</p>`}</div>`;
+};
+
+addTryout = function (e) {
+  e.preventDefault();
+  if (!drafSoal) return toast('Dokumen belum siap. Cek pratinjau.');
+  db.tryouts.unshift({
+    id: 'TO' + Date.now(), soal: drafSoal,
+    judul: document.getElementById('to-judul').value.trim(),
+    paketId: document.getElementById('to-pkg').value,
+    durasiMenit: Number(document.getElementById('to-durasi').value)
+  });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+  catch (err) { db.tryouts.shift(); return toast('Penyimpanan penuh. Perkecil atau kurangi gambar.'); }
+  toast('Tryout tersimpan.'); renderTryoutPage(isiHalaman());
+};
+
+function tutupCbt() {
+  clearInterval(cbtTimerInterval); cbtTimerInterval = null;
+  window._activeCbtId = null; window._cbtResult = null;
+  renderTryoutPage(isiHalaman());
+}
+
+renderCbtRunner = function (el, to) {
+  const hasil = window._cbtResult;
+  clearInterval(cbtTimerInterval); cbtTimerInterval = null;
+  el.innerHTML = `
+    <div class="${kotak} mb-4 flex justify-between items-center sticky top-0">
+      <h3 class="font-bold">${aman(to.judul)}</h3>
+      <div class="flex gap-3 items-center"><b id="cbt-timer">${hasil ? 'Skor ' + hasil.skor : ''}</b>
+      <button onclick="tutupCbt()" class="text-sm underline">Kembali</button></div>
+    </div>
+    <form onsubmit="submitCbt(event,'${to.id}')" class="space-y-4 max-w-3xl">
+      ${to.soal.map((s, n) => {
+        const jwb = hasil ? hasil.jawaban[n] : '';
+        return `<div class="${kotak} isi"><b>Soal ${s.no}</b>${s.tanya}
+          ${s.opsi.length ? s.opsi.map((o, i) => `
+            <label class="flex gap-2 items-start rounded border border-forest/20 p-2 mt-2 cursor-pointer hover:bg-sage">
+              <input type="radio" name="ans-${s.no}" value="${'ABCDE'[i]}" ${jwb === 'ABCDE'[i] ? 'checked' : ''} ${hasil ? 'disabled' : ''}>
+              <b>${'ABCDE'[i]}.</b><div>${o}</div></label>`).join('')
+          : `<input name="ans-${s.no}" value="${aman(jwb || '')}" ${hasil ? 'disabled' : ''} placeholder="Jawaban singkat" class="${input} mt-2 w-full">`}
+          ${hasil ? `<div class="mt-3 rounded bg-sage p-3"><b>${cocok(jwb, s.kunci) ? 'Benar' : 'Salah'}. Kunci: ${aman(s.kunci)}</b>${s.bahas}</div>` : ''}
+        </div>`;
+      }).join('')}
+      ${hasil ? '' : `<button class="${tombol} w-full">Selesai dan lihat hasil</button>`}
+    </form>`;
+  if (hasil) return;
+  const akhir = Date.now() + to.durasiMenit * 60000;
+  const detak = () => {
+    const sisa = Math.max(0, Math.round((akhir - Date.now()) / 1000));
+    const t = document.getElementById('cbt-timer');
+    if (t) t.textContent = `${pad2(Math.floor(sisa / 60))}:${pad2(sisa % 60)}`;
+    if (!sisa) { clearInterval(cbtTimerInterval); el.querySelector('form')?.requestSubmit(); }
+  };
+  cbtTimerInterval = setInterval(detak, 1000); detak();
+};
+
+const cocok = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+
+submitCbt = function (e, id) {
+  e.preventDefault();
+  clearInterval(cbtTimerInterval); cbtTimerInterval = null;
+  const to = db.tryouts.find(t => t.id === id);
+  const data = new FormData(e.target);
+  const jawaban = to.soal.map(s => data.get('ans-' + s.no) || '');
+  const benar = to.soal.filter((s, i) => cocok(jawaban[i], s.kunci)).length;
+  const hasil = {
+    tryoutId: id, tryoutJudul: to.judul, siswa: currentUser.data.nama, jawaban, benar,
+    total: to.soal.length, skor: Math.round(benar / to.soal.length * 100),
+    tanggal: toDateStr(new Date())
+  };
+  db.tryoutResults.unshift(hasil); saveDB();
+  window._cbtResult = hasil;
+  renderCbtRunner(isiHalaman(), to);
+};
+/* Riwayat hasil tryout: filter per tryout, hapus, unduh Excel */
+let filterTryout = 'ALL';
+const tryoutDasar = renderTryoutPage;
+
+renderTryoutPage = function (el) {
+  tryoutDasar(el);
+  if (el.querySelector('#cbt-timer')) return; // sedang mengerjakan soal
+  gambarRiwayat(el.lastElementChild);
+};
+
+function hasilTerpilih() {
+  return db.tryoutResults.filter(r =>
+    (currentUser.role === 'admin' || r.siswa === currentUser.data.nama) &&
+    (filterTryout === 'ALL' || r.tryoutId === filterTryout));
+}
+
+function gambarRiwayat(card) {
+  const admin = currentUser.role === 'admin';
+  const pilihan = new Map();
+  db.tryouts.filter(t => t.soal && (admin || t.paketId === currentUser.data.paketId))
+    .forEach(t => pilihan.set(t.id, t.judul));
+  db.tryoutResults.filter(r => admin || r.siswa === currentUser.data.nama)
+    .forEach(r => { if (!pilihan.has(r.tryoutId)) pilihan.set(r.tryoutId, r.tryoutJudul + ' (sudah dihapus)'); });
+  if (filterTryout !== 'ALL' && !pilihan.has(filterTryout)) filterTryout = 'ALL';
+  const data = hasilTerpilih();
+
+  card.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+      <h4 class="font-bold">Riwayat hasil</h4>
+      <div class="flex flex-wrap gap-2">
+        <select onchange="filterTryout=this.value; gambarRiwayat(this.closest('.rounded-xl'))" class="rounded border border-forest/20 px-3 py-2 text-sm">
+          <option value="ALL">Semua tryout</option>
+          ${Array.from(pilihan, ([id, judul]) => `<option value="${id}" ${id === filterTryout ? 'selected' : ''}>${aman(judul)}</option>`).join('')}
+        </select>
+        ${admin ? `
+          <button type="button" onclick="unduhExcel()" class="rounded-lg bg-forest px-4 py-2 text-sm font-semibold text-ivory">Unduh Excel</button>
+          <button type="button" onclick="hapusTerpilih()" class="rounded-lg border border-red-300 px-4 py-2 text-sm font-semibold text-red-600">Hapus yang tampil</button>` : ''}
+      </div>
+    </div>
+    ${data.map(r => `
+      <div class="flex justify-between gap-3 text-sm border-t border-forest/10 py-2">
+        <p>${aman(r.siswa)}, ${aman(r.tryoutJudul)}: <b>${r.skor}</b> (${r.benar}/${r.total}), ${r.tanggal}</p>
+        ${admin ? `<button type="button" onclick="hapusHasil(${db.tryoutResults.indexOf(r)})" class="text-red-600 hover:underline">Hapus</button>` : ''}
+      </div>`).join('') || '<p class="text-sm">Belum ada hasil.</p>'}`;
+}
+
+function hapusHasil(i) {
+  if (!confirm('Hapus hasil ini?')) return;
+  db.tryoutResults.splice(i, 1);
+  saveDB(); renderTryoutPage(isiHalaman());
+}
+
+function hapusTerpilih() {
+  const data = hasilTerpilih();
+  if (!data.length || !confirm(`Hapus ${data.length} hasil yang tampil? Tidak bisa dikembalikan.`)) return;
+  db.tryoutResults = db.tryoutResults.filter(r => !data.includes(r));
+  saveDB(); renderTryoutPage(isiHalaman());
+}
+
+async function unduhExcel() {
+  const data = hasilTerpilih();
+  if (!data.length) return toast('Belum ada hasil untuk diunduh.');
+  try {
+    if (!window.XLSX) await muatSkrip('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+    const maks = Math.max(...data.map(r => (r.jawaban || []).length));
+    const judulKolom = ['No', 'Nama', 'Tryout', 'Benar', 'Jumlah Soal', 'Skor', 'Tanggal',
+      ...Array.from({ length: maks }, (_, i) => 'Jawaban ' + (i + 1))];
+    const baris = data.map((r, i) => [i + 1, r.siswa, r.tryoutJudul, r.benar, r.total, r.skor, r.tanggal, ...(r.jawaban || [])]);
+    const lembar = XLSX.utils.aoa_to_sheet([judulKolom, ...baris]);
+    lembar['!cols'] = judulKolom.map((k, i) => ({ wch: i === 1 || i === 2 ? 24 : 13 }));
+    const buku = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(buku, lembar, 'Hasil Tryout');
+    XLSX.writeFile(buku, `hasil-tryout-${toDateStr(new Date())}.xlsx`);
+  } catch (e) {
+    toast('Gagal membuat Excel. Cek koneksi internet.');
+  }
+}
+function hapusPresensi(jenis, id) {
+  if (!confirm('Hapus data presensi ini?')) return;
+  db[jenis] = db[jenis].filter(p => p.id !== id);
+  saveDB();
+  toast('Presensi dihapus.');
+  renderPresensi(isiHalaman());
+}
+  </script>
+</body>
+</html>
